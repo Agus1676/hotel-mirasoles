@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Habitaciones & Tarifas · Hotel Mirasoles (Necochea)</title>
   <meta name="description" content="Conocé las habitaciones de Hotel Mirasoles en Necochea: Dobles, Triples y Suites Familiares con sommiers, Smart TV, aire acondicionado y desayuno buffet continental.">
-  <meta name="theme-color" content="#0F1E36">
+  <meta name="theme-color" content="#1A1714">
   <link rel="manifest" href="/manifest.json">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23C58B38%22/><text y=%2268%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22serif%22 font-weight=%22bold%22 font-size=%2255%22 fill=%22white%22>M</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23B98D3B%22/><text y=%2268%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22serif%22 font-weight=%22bold%22 font-size=%2255%22 fill=%22white%22>M</text></svg>">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -16,21 +16,19 @@
         extend: {
           colors: {
             mirasoles: {
-              navy: '#0F1E36',
-              'navy-dark': '#070E1A',
-              'navy-mid': '#1A3054',
-              gold: '#C58B38',
-              'gold-hover': '#AA7328',
-              'gold-light': '#FDF6E9',
-              emerald: '#059669',
-              canvas: '#F8FAFC',
-              stone: '#F1F5F9',
+              dark: '#1A1714',
+              'dark-soft': '#2A2520',
+              gold: '#B98D3B',
+              'gold-hover': '#9F762B',
+              'gold-soft': '#F7F1E5',
+              canvas: '#FAF8F5',
+              border: '#E6E0D6',
+              muted: '#6B655E',
             }
           },
           fontFamily: {
-            serif: ['"DM Serif Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-            display: ['"Outfit"', '"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           }
         }
       }
@@ -38,99 +36,116 @@
   </script>
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<body class="bg-mirasoles-canvas text-slate-800 font-sans antialiased flex flex-col min-h-screen mobile-safe-bottom">
+<body class="bg-mirasoles-canvas text-mirasoles-dark font-sans antialiased flex flex-col min-h-screen mobile-safe-bottom">
 
-  <!-- AVISO PROMOCIONAL SUPERIOR -->
-  <div data-cms-promo class="bg-mirasoles-navy-dark text-amber-200 text-xs py-2 px-4 text-center font-medium border-b border-amber-500/20">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-2">
-      <span data-cms-promo-text class="tracking-wide">✨ ¡Temporada en Necochea! Reservá directo por WhatsApp y asegurá 15% OFF en estadías de 5+ noches con Desayuno Buffet incluido.</span>
-      <a data-cms-promo-btn href="https://wa.me/5492262324248" class="text-white bg-mirasoles-gold hover:bg-mirasoles-gold-hover px-3 py-0.5 rounded-full text-[11px] font-bold transition ml-2 shadow-sm inline-flex items-center gap-1">
-        <span>Reservar</span> &rarr;
-      </a>
+  <!-- TOP BAR ÚNICA Y SOBRIA -->
+  <header class="bg-mirasoles-dark text-[#D6CFC7] text-[11px] py-2 hidden md:block border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-mirasoles-gold" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span data-cms="hotel.address">Calle 83 Nº 342, Necochea, Buenos Aires</span>
+        </span>
+        <span class="text-white/20">|</span>
+        <span>Check-in <strong class="text-white font-medium" data-cms="hotel.checkIn">14:00 hs</strong> · Check-out <strong class="text-white font-medium" data-cms="hotel.checkOut">10:00 hs</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a data-cms-whatsapp data-cms-whatsapp-text="true" href="https://wa.me/5492262324248" class="px-3 py-0.5 rounded-full border border-white/15 hover:border-mirasoles-gold/60 text-white/90 hover:text-white transition">
+          +54 9 2262 32-4248
+        </a>
+        <a data-cms-email data-cms-email-text="true" href="mailto:Mirasoles.necochea@gmail.com" class="px-3 py-0.5 rounded-full border border-white/15 hover:border-mirasoles-gold/60 text-white/90 hover:text-white transition">
+          Mirasoles.necochea@gmail.com
+        </a>
+      </div>
     </div>
-  </div>
+  </header>
 
   <!-- NAVBAR PRINCIPAL -->
-  <nav id="main-navbar" class="sticky top-0 z-50 bg-white/98 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300 py-3">
+  <nav id="main-navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-mirasoles-border transition-all duration-300 py-3.5">
     <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
       <a href="/" class="group flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-mirasoles-navy text-mirasoles-gold flex items-center justify-center font-serif text-2xl font-bold shadow-sm group-hover:bg-mirasoles-gold group-hover:text-white transition duration-300">
+        <div class="w-9 h-9 rounded-lg bg-mirasoles-dark text-mirasoles-gold flex items-center justify-center font-serif text-xl font-semibold border border-mirasoles-gold/30 group-hover:bg-mirasoles-gold group-hover:text-white transition duration-300">
           M
         </div>
         <div class="flex flex-col">
-          <span class="font-serif text-2xl font-bold tracking-tight text-mirasoles-navy group-hover:text-amber-700 transition" data-cms="hotel.name">Hotel Mirasoles</span>
-          <span class="text-[10px] tracking-widest uppercase font-bold text-slate-500">Necochea · Costa Atlántica</span>
+          <span class="font-serif text-xl font-semibold tracking-tight text-mirasoles-dark leading-none" data-cms="hotel.name">Hotel Mirasoles</span>
+          <span class="text-[9px] tracking-[0.2em] uppercase font-semibold text-mirasoles-muted mt-1">Necochea · Costa Atlántica</span>
         </div>
       </a>
 
-      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
-        <a href="/" class="hover:text-mirasoles-navy transition">Inicio</a>
-        <a href="/habitaciones" class="text-amber-700 font-bold transition">Habitaciones & Tarifas</a>
-        <a href="/servicios" class="hover:text-mirasoles-navy transition">Servicios & Desayuno</a>
-        <a href="/reservas" class="hover:text-mirasoles-navy transition">Cotizador Online</a>
-        <a href="/admin" class="hover:text-mirasoles-navy text-slate-400 transition text-xs flex items-center gap-1">Admin CMS</a>
+      <div class="hidden lg:flex items-center gap-7 text-[11px] uppercase tracking-[0.14em] font-semibold text-mirasoles-muted">
+        <a href="/" class="hover:text-mirasoles-dark transition pb-1">Inicio</a>
+        <a href="/habitaciones" class="text-mirasoles-dark border-b-2 border-mirasoles-gold pb-1">Habitaciones</a>
+        <a href="/servicios" class="hover:text-mirasoles-dark transition pb-1">Servicios & Desayuno</a>
+        <a href="/reservas" class="hover:text-mirasoles-dark transition pb-1">Cotizador</a>
+        <a href="/admin" class="hover:text-mirasoles-dark text-mirasoles-muted/70 transition pb-1">Admin</a>
       </div>
 
-      <div class="hidden sm:flex items-center gap-3">
-        <a data-cms-whatsapp href="https://wa.me/5492262324248" class="btn-gold">
-          <span>Consultar Estadía</span>
+      <div class="hidden sm:flex items-center gap-2.5">
+        <a data-cms-whatsapp href="https://wa.me/5492262324248" class="px-3.5 py-2 rounded-full border border-mirasoles-border hover:border-emerald-600/40 bg-white text-mirasoles-dark text-xs font-semibold transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.99.54 1.787.813 2.796.813h.005c3.179 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.768-5.773-5.768zm7.887 5.764c0 4.348-3.538 7.885-7.888 7.885-1.343 0-2.61-.34-3.722-.934l-4.148 1.088 1.107-4.045c-.672-1.164-1.027-2.493-1.027-3.994 0-4.349 3.538-7.887 7.888-7.887 4.351 0 7.89 3.538 7.89 7.887z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="/reservas" class="px-4 py-2 rounded-full bg-mirasoles-dark hover:bg-mirasoles-dark-soft text-white text-[11px] uppercase tracking-[0.1em] font-semibold transition flex items-center gap-1.5">
+          <span>Consultar Tarifas</span>
+          <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
 
-      <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-800 hover:bg-slate-100 rounded-lg transition" aria-label="Abrir menú">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-mirasoles-dark hover:bg-mirasoles-canvas rounded-md transition" aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path></svg>
       </button>
     </div>
   </nav>
 
   <!-- MENÚ MÓVIL DRAWER -->
-  <div id="mobile-menu" class="fixed inset-0 z-50 bg-mirasoles-navy text-white hidden flex-col justify-between p-8">
+  <div id="mobile-menu" class="fixed inset-0 z-50 bg-mirasoles-dark text-white hidden flex-col justify-between p-8">
     <div class="flex items-center justify-between border-b border-white/10 pb-4">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-lg bg-mirasoles-gold text-white flex items-center justify-center font-serif font-bold text-lg">M</div>
-        <span class="font-serif text-xl font-bold">Hotel Mirasoles</span>
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-mirasoles-gold text-white flex items-center justify-center font-serif font-semibold text-base">M</div>
+        <span class="font-serif text-xl font-semibold">Hotel Mirasoles</span>
       </div>
       <button id="mobile-menu-close" class="p-2 text-white/80 hover:text-white" aria-label="Cerrar">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
     </div>
-    <div class="flex flex-col gap-6 font-serif text-2xl font-bold py-8">
-      <a href="/" class="hover:text-amber-300 transition">Inicio</a>
-      <a href="/habitaciones" class="text-amber-300">Habitaciones & Tarifas</a>
-      <a href="/servicios" class="hover:text-amber-300 transition">Servicios & Desayuno</a>
-      <a href="/reservas" class="hover:text-amber-300 transition">Cotizador Online</a>
-      <a href="/admin" class="hover:text-amber-300 transition text-sm font-sans font-normal text-slate-400 pt-4">Panel CMS</a>
+    <div class="flex flex-col gap-6 font-serif text-2xl font-medium py-8">
+      <a href="/" class="hover:text-mirasoles-gold transition">Inicio</a>
+      <a href="/habitaciones" class="text-mirasoles-gold">Habitaciones & Tarifas</a>
+      <a href="/servicios" class="hover:text-mirasoles-gold transition">Servicios & Desayuno</a>
+      <a href="/reservas" class="hover:text-mirasoles-gold transition">Cotizador Online</a>
+      <a href="/admin" class="hover:text-mirasoles-gold transition text-xs font-sans uppercase tracking-widest text-white/50 pt-4">Panel CMS</a>
     </div>
     <div class="border-t border-white/10 pt-4 space-y-3">
       <a data-cms-whatsapp href="https://wa.me/5492262324248" class="btn-wa-solid w-full text-center">
         Escribinos por WhatsApp
       </a>
-      <p class="text-xs text-center text-slate-400">Check-in: 14:00 hs · Check-out: 10:00 hs</p>
+      <p class="text-xs text-center text-white/50">Check-in: 14:00 hs · Check-out: 10:00 hs</p>
     </div>
   </div>
 
-  <!-- ENCABEZADO DE SECCIÓN CON ALTO CONTRASTE NAVY -->
-  <header class="py-14 md:py-20 bg-mirasoles-navy text-white border-b border-white/10 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-6 text-center space-y-4 relative z-10">
-      <span class="badge-gold">Catálogo Oficial</span>
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white tracking-tight">Habitaciones & Suites</h1>
-      <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+  <!-- ENCABEZADO DE SECCIÓN EDITORIAL -->
+  <header class="py-14 md:py-20 bg-mirasoles-dark text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+      <span class="text-[10px] uppercase tracking-[0.2em] text-mirasoles-gold font-semibold block">Catálogo Oficial</span>
+      <h1 class="text-4xl sm:text-5xl font-serif font-semibold text-white tracking-tight">Habitaciones & Suites</h1>
+      <p class="text-[#D6CFC7] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
         Descanso pleno a sólo 250 metros del mar en Necochea. Todas las tarifas incluyen Desayuno Buffet continental libre artesanal, servicio diario de mucama y Wi-Fi de alta velocidad.
       </p>
 
       <!-- Filtros de Capacidad -->
       <div class="pt-6 flex flex-wrap items-center justify-center gap-2">
-        <button type="button" data-filter-capacity="all" class="px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition bg-mirasoles-gold text-white shadow-md">
+        <button type="button" data-filter-capacity="all" class="px-5 py-2.5 rounded text-[11px] font-semibold tracking-[0.12em] uppercase transition bg-mirasoles-gold text-white">
           Todas las opciones
         </button>
-        <button type="button" data-filter-capacity="2" class="px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition bg-white/10 hover:bg-white/20 text-white border border-white/10">
-          2 Pasajeros (Matrimonial / Twin)
+        <button type="button" data-filter-capacity="2" class="px-5 py-2.5 rounded text-[11px] font-semibold tracking-[0.12em] uppercase transition bg-white/10 hover:bg-white/20 text-white border border-white/15">
+          2 Pasajeros
         </button>
-        <button type="button" data-filter-capacity="3" class="px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition bg-white/10 hover:bg-white/20 text-white border border-white/10">
-          3 Pasajeros (Triple)
+        <button type="button" data-filter-capacity="3" class="px-5 py-2.5 rounded text-[11px] font-semibold tracking-[0.12em] uppercase transition bg-white/10 hover:bg-white/20 text-white border border-white/15">
+          3 Pasajeros
         </button>
-        <button type="button" data-filter-capacity="4+" class="px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide uppercase transition bg-white/10 hover:bg-white/20 text-white border border-white/10">
-          4 o 5 Pasajeros (Familiar)
+        <button type="button" data-filter-capacity="4+" class="px-5 py-2.5 rounded text-[11px] font-semibold tracking-[0.12em] uppercase transition bg-white/10 hover:bg-white/20 text-white border border-white/15">
+          4 o 5 Pasajeros
         </button>
       </div>
     </div>
@@ -138,54 +153,54 @@
 
   <!-- LISTADO DE HABITACIONES -->
   <main class="py-16 md:py-24 flex-1">
-    <div class="max-w-7xl mx-auto px-6 space-y-12">
+    <div class="max-w-7xl mx-auto px-6 space-y-10">
 
       <!-- HABITACIÓN 1: DOBLE MATRIMONIAL -->
       <article class="room-card card-mirasoles overflow-hidden" data-capacity="2">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-          <div class="lg:col-span-6 p-6 sm:p-8 bg-slate-50 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
-            <div class="relative aspect-[16/11] rounded-xl overflow-hidden shadow group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 0)">
+          <div class="lg:col-span-6 p-6 sm:p-8 bg-mirasoles-canvas flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-mirasoles-border">
+            <div class="relative aspect-[16/11] rounded-lg overflow-hidden group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 0)">
               <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80" alt="Habitación Doble Matrimonial" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-              <span class="absolute bottom-3 left-3 bg-mirasoles-navy/90 text-white px-3 py-1 rounded-md text-xs font-bold shadow">
+              <span class="absolute bottom-3 left-3 bg-mirasoles-dark/85 text-white px-3 py-1 rounded text-[11px] font-semibold">
                 Ver 3 fotos &rarr;
               </span>
             </div>
             <div class="grid grid-cols-3 gap-3 mt-4">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
             </div>
           </div>
 
           <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Categoría Parejas</span>
-                <span class="badge-navy">Hasta 2 personas</span>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-mirasoles-gold">Categoría Parejas</span>
+                <span class="text-[11px] font-semibold text-mirasoles-dark bg-mirasoles-canvas border border-mirasoles-border px-3 py-1 rounded">Hasta 2 personas</span>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-serif font-bold text-mirasoles-navy">Doble Matrimonial</h2>
-              <p class="text-xs font-bold text-amber-700">1 Sommier King Size 1.80m · Sábanas de Percal de Algodón</p>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-mirasoles-dark">Doble Matrimonial</h2>
+              <p class="text-xs font-semibold text-mirasoles-gold-hover">1 Sommier King Size 1.80m · Sábanas de Percal de Algodón</p>
+              <p class="text-mirasoles-muted text-sm leading-relaxed">
                 Espaciosa, luminosa y armoniosa. Diseñada para parejas que buscan descanso pleno con sommier de alta densidad, sábanas de percal de algodón y vista abierta a la brisa costera.
               </p>
 
-              <div class="pt-4 border-t border-slate-100">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Amenidades Incluidas:</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Sommier King Size resortes pocket</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Smart TV 43'' con Flow / cable HD</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Aire split frío/calor individual</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Baño privado con secador de pelo</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Frigobar silencioso</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Wi-Fi fibra óptica dedicado</span></div>
+              <div class="pt-4 border-t border-mirasoles-border/70">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-mirasoles-muted block mb-2.5">Amenidades Incluidas</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-mirasoles-dark">
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Sommier King Size resortes pocket</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Smart TV 43'' con Flow / cable HD</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Aire split frío/calor individual</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Baño privado con secador de pelo</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Frigobar silencioso</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Wi-Fi fibra óptica dedicado</span></div>
                 </div>
               </div>
             </div>
 
-            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="pt-6 border-t border-mirasoles-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Tarifa por noche (Desayuno Buffet inc.)</span>
-                <span class="text-2xl font-bold text-mirasoles-navy">Desde $ 58.000</span>
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-mirasoles-muted block">Tarifa por noche (Desayuno inc.)</span>
+                <span class="text-2xl font-semibold text-mirasoles-dark">Desde $ 58.000</span>
               </div>
               <a href="https://wa.me/5492262324248?text=Hola%20Hotel%20Mirasoles%2C%20quisiera%20consultar%20disponibilidad%20para%20la%20Habitaci%C3%B3n%20Doble%20Matrimonial." target="_blank" class="btn-gold">
                 <span>Reservar por WhatsApp</span>
@@ -198,49 +213,49 @@
       <!-- HABITACIÓN 2: DOBLE TWIN -->
       <article class="room-card card-mirasoles overflow-hidden" data-capacity="2">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-          <div class="lg:col-span-6 p-6 sm:p-8 bg-slate-50 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
-            <div class="relative aspect-[16/11] rounded-xl overflow-hidden shadow group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 0)">
+          <div class="lg:col-span-6 p-6 sm:p-8 bg-mirasoles-canvas flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-mirasoles-border">
+            <div class="relative aspect-[16/11] rounded-lg overflow-hidden group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 0)">
               <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1000&q=80" alt="Habitación Doble Twin" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-              <span class="absolute bottom-3 left-3 bg-mirasoles-navy/90 text-white px-3 py-1 rounded-md text-xs font-bold shadow">
+              <span class="absolute bottom-3 left-3 bg-mirasoles-dark/85 text-white px-3 py-1 rounded text-[11px] font-semibold">
                 Ver 3 fotos &rarr;
               </span>
             </div>
             <div class="grid grid-cols-3 gap-3 mt-4">
-              <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
+              <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
             </div>
           </div>
 
           <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Categoría Amigos / Colegas</span>
-                <span class="badge-navy">Hasta 2 personas</span>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-mirasoles-gold">Categoría Amigos / Colegas</span>
+                <span class="text-[11px] font-semibold text-mirasoles-dark bg-mirasoles-canvas border border-mirasoles-border px-3 py-1 rounded">Hasta 2 personas</span>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-serif font-bold text-mirasoles-navy">Doble Twin</h2>
-              <p class="text-xs font-bold text-amber-700">2 Camas Individuales Sommier (0.90 x 1.90m)</p>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-mirasoles-dark">Doble Twin</h2>
+              <p class="text-xs font-semibold text-mirasoles-gold-hover">2 Camas Individuales Sommier (0.90 x 1.90m)</p>
+              <p class="text-mirasoles-muted text-sm leading-relaxed">
                 Ideal para amigos, compañeros de viaje o colegas. Disposición funcional con dos sommiers individuales de excelente confort, escritorio de trabajo y abundante luz natural.
               </p>
 
-              <div class="pt-4 border-t border-slate-100">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Amenidades Incluidas:</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>2 Sommiers individuales de alta densidad</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Smart TV con cable</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Aire split frío/calor</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Baño privado completo con ducha</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Wi-Fi de alta velocidad</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Caja de seguridad digital</span></div>
+              <div class="pt-4 border-t border-mirasoles-border/70">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-mirasoles-muted block mb-2.5">Amenidades Incluidas</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-mirasoles-dark">
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>2 Sommiers individuales de alta densidad</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Smart TV con cable</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Aire split frío/calor</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Baño privado completo con ducha</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Wi-Fi de alta velocidad</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Caja de seguridad digital</span></div>
                 </div>
               </div>
             </div>
 
-            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="pt-6 border-t border-mirasoles-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Tarifa por noche (Desayuno Buffet inc.)</span>
-                <span class="text-2xl font-bold text-mirasoles-navy">Desde $ 55.000</span>
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-mirasoles-muted block">Tarifa por noche (Desayuno inc.)</span>
+                <span class="text-2xl font-semibold text-mirasoles-dark">Desde $ 55.000</span>
               </div>
               <a href="https://wa.me/5492262324248?text=Hola%20Hotel%20Mirasoles%2C%20quisiera%20consultar%20disponibilidad%20para%20la%20Habitaci%C3%B3n%20Doble%20Twin." target="_blank" class="btn-gold">
                 <span>Reservar por WhatsApp</span>
@@ -253,49 +268,49 @@
       <!-- HABITACIÓN 3: TRIPLE SUPERIOR -->
       <article class="room-card card-mirasoles overflow-hidden" data-capacity="3">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-          <div class="lg:col-span-6 p-6 sm:p-8 bg-slate-50 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
-            <div class="relative aspect-[16/11] rounded-xl overflow-hidden shadow group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 0)">
+          <div class="lg:col-span-6 p-6 sm:p-8 bg-mirasoles-canvas flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-mirasoles-border">
+            <div class="relative aspect-[16/11] rounded-lg overflow-hidden group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 0)">
               <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=80" alt="Habitación Triple Superior" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-              <span class="absolute bottom-3 left-3 bg-mirasoles-navy/90 text-white px-3 py-1 rounded-md text-xs font-bold shadow">
+              <span class="absolute bottom-3 left-3 bg-mirasoles-dark/85 text-white px-3 py-1 rounded text-[11px] font-semibold">
                 Ver 3 fotos &rarr;
               </span>
             </div>
             <div class="grid grid-cols-3 gap-3 mt-4">
-              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
+              <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
             </div>
           </div>
 
           <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Categoría Familias / Grupos</span>
-                <span class="badge-navy">Hasta 3 personas</span>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-mirasoles-gold">Categoría Familias / Grupos</span>
+                <span class="text-[11px] font-semibold text-mirasoles-dark bg-mirasoles-canvas border border-mirasoles-border px-3 py-1 rounded">Hasta 3 personas</span>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-serif font-bold text-mirasoles-navy">Triple Superior</h2>
-              <p class="text-xs font-bold text-amber-700">1 Sommier Matrimonial + 1 Individual</p>
-              <p class="text-slate-600 text-sm leading-relaxed">
+              <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-mirasoles-dark">Triple Superior</h2>
+              <p class="text-xs font-semibold text-mirasoles-gold-hover">1 Sommier Matrimonial + 1 Individual</p>
+              <p class="text-mirasoles-muted text-sm leading-relaxed">
                 Amplitud y comodidad para familias pequeñas o grupos reducidos. Excelente circulación, placard amplio, escritorio y vistas agradables para una estadía placentera.
               </p>
 
-              <div class="pt-4 border-t border-slate-100">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Amenidades Incluidas:</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Configuración versátil de camas</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Smart TV 43'' con streaming y cable</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Climatización split frío/calor</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Baño privado amplio con bañera</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Frigobar y pava eléctrica</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Caja de seguridad digital</span></div>
+              <div class="pt-4 border-t border-mirasoles-border/70">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-mirasoles-muted block mb-2.5">Amenidades Incluidas</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-mirasoles-dark">
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Configuración versátil de camas</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Smart TV 43'' con streaming y cable</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Climatización split frío/calor</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Baño privado amplio con bañera</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Frigobar y pava eléctrica</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Caja de seguridad digital</span></div>
                 </div>
               </div>
             </div>
 
-            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="pt-6 border-t border-mirasoles-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Tarifa por noche (Desayuno Buffet inc.)</span>
-                <span class="text-2xl font-bold text-mirasoles-navy">Desde $ 78.000</span>
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-mirasoles-muted block">Tarifa por noche (Desayuno inc.)</span>
+                <span class="text-2xl font-semibold text-mirasoles-dark">Desde $ 78.000</span>
               </div>
               <a href="https://wa.me/5492262324248?text=Hola%20Hotel%20Mirasoles%2C%20quisiera%20consultar%20disponibilidad%20para%20la%20Habitaci%C3%B3n%20Triple%20Superior." target="_blank" class="btn-gold">
                 <span>Reservar por WhatsApp</span>
@@ -308,49 +323,49 @@
       <!-- HABITACIÓN 4: DEPARTAMENTO FAMILIAR SUITE -->
       <article class="room-card card-mirasoles overflow-hidden" data-capacity="5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-          <div class="lg:col-span-6 p-6 sm:p-8 bg-slate-50 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
-            <div class="relative aspect-[16/11] rounded-xl overflow-hidden shadow group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 0)">
+          <div class="lg:col-span-6 p-6 sm:p-8 bg-mirasoles-canvas flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-mirasoles-border">
+            <div class="relative aspect-[16/11] rounded-lg overflow-hidden group cursor-pointer" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 0)">
               <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=80" alt="Departamento Familiar Suite" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-              <span class="absolute bottom-3 left-3 bg-emerald-700 text-white px-3 py-1 rounded-md text-xs font-bold shadow">
+              <span class="absolute bottom-3 left-3 bg-emerald-700 text-white px-3 py-1 rounded text-[11px] font-semibold">
                 2 Ambientes · 3 fotos &rarr;
               </span>
             </div>
             <div class="grid grid-cols-3 gap-3 mt-4">
-              <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
-              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded-lg cursor-pointer hover:opacity-80 transition border border-slate-200">
+              <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 0)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 1)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
+              <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=400&q=70" onclick="openLightbox(['https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80'], 2)" alt="Miniatura" class="h-20 w-full object-cover rounded cursor-pointer hover:opacity-80 transition border border-mirasoles-border">
             </div>
           </div>
 
           <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Categoría Familiar Suite</span>
-                <span class="badge-emerald">Hasta 4 o 5 personas</span>
+                <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-mirasoles-gold">Categoría Familiar Suite</span>
+                <span class="text-[11px] font-semibold text-white bg-emerald-700 px-3 py-1 rounded">Hasta 4 o 5 personas</span>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-serif font-bold text-mirasoles-navy">Suite Familiar (2 Ambientes)</h2>
-              <p class="text-xs font-bold text-amber-700">Dormitorio Principal + Dormitorio con 3 Camas</p>
-              <p class="text-slate-600 text-sm leading-relaxed">
-                La opción predilecta de las familias que visitan Necochea. Dos ambientes independientes conectados, que aseguran la privacidad de los padres y el confort y diversión de los niños.
+              <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-mirasoles-dark">Suite Familiar (2 Ambientes)</h2>
+              <p class="text-xs font-semibold text-mirasoles-gold-hover">Dormitorio Principal + Dormitorio con 3 Camas</p>
+              <p class="text-mirasoles-muted text-sm leading-relaxed">
+                La opción predilecta de las familias que visitan Necochea. Dos ambientes independientes conectados, que aseguran la privacidad de los padres y el confort de los niños.
               </p>
 
-              <div class="pt-4 border-t border-slate-100">
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-2">Amenidades Incluidas:</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Dos dormitorios separados e intercomunicados</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>2 Smart TVs independientes en ambos ambientes</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Climatización split individual</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Baño completo con antebaño</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Frigobar y pava eléctrica para mate</span></div>
-                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span><span>Espacio para sombrillas y reposeras</span></div>
+              <div class="pt-4 border-t border-mirasoles-border/70">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-mirasoles-muted block mb-2.5">Amenidades Incluidas</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-mirasoles-dark">
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Dos dormitorios separados e intercomunicados</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>2 Smart TVs independientes en ambos ambientes</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Climatización split individual</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Baño completo con antebaño</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Frigobar y pava eléctrica para mate</span></div>
+                  <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-mirasoles-gold"></span><span>Espacio para sombrillas y reposeras</span></div>
                 </div>
               </div>
             </div>
 
-            <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="pt-6 border-t border-mirasoles-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span class="text-[10px] uppercase font-bold text-slate-400 block">Tarifa por noche (Desayuno Buffet inc.)</span>
-                <span class="text-2xl font-bold text-mirasoles-navy">Desde $ 98.000</span>
+                <span class="text-[10px] uppercase tracking-wider font-semibold text-mirasoles-muted block">Tarifa por noche (Desayuno inc.)</span>
+                <span class="text-2xl font-semibold text-mirasoles-dark">Desde $ 98.000</span>
               </div>
               <a href="https://wa.me/5492262324248?text=Hola%20Hotel%20Mirasoles%2C%20quisiera%20consultar%20disponibilidad%20para%20el%20Departamento%20Familiar%20Suite." target="_blank" class="btn-gold">
                 <span>Reservar por WhatsApp</span>
@@ -364,10 +379,10 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="bg-mirasoles-navy-dark text-slate-300 pt-12 pb-8 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+  <footer class="bg-mirasoles-dark text-[#A8A096] pt-12 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
       <div class="flex items-center gap-3">
-        <span class="font-serif text-xl font-bold text-white">Hotel Mirasoles</span>
+        <span class="font-serif text-lg font-semibold text-white">Hotel Mirasoles</span>
         <span>· Necochea, Buenos Aires</span>
       </div>
       <div class="flex items-center gap-6">
@@ -376,24 +391,24 @@
         <a href="/reservas" class="hover:text-white transition">Cotizador</a>
         <a href="/admin" class="hover:text-white transition">Admin CMS</a>
       </div>
-      <p>© 2026 Hotel Mirasoles. Check-in 14 hs · Check-out 10 hs.</p>
+      <p>&copy; 2026 Hotel Mirasoles. Check-in 14 hs · Check-out 10 hs.</p>
     </div>
   </footer>
 
+  <!-- BOTÓN FLOTANTE WHATSAPP CIRCULAR -->
+  <a data-cms-whatsapp href="https://wa.me/5492262324248" class="wa-float-btn" aria-label="Escribinos por WhatsApp" title="Consultar por WhatsApp">
+    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.99.54 1.787.813 2.796.813h.005c3.179 0 5.767-2.587 5.768-5.766 0-3.18-2.588-5.768-5.773-5.768zm7.887 5.764c0 4.348-3.538 7.885-7.888 7.885-1.343 0-2.61-.34-3.722-.934l-4.148 1.088 1.107-4.045c-.672-1.164-1.027-2.493-1.027-3.994 0-4.349 3.538-7.887 7.888-7.887 4.351 0 7.89 3.538 7.89 7.887z"/></svg>
+  </a>
+
   <!-- MOBILE BOTTOM STICKY BAR -->
-  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between shadow-2xl">
+  <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-mirasoles-border px-4 py-3 flex items-center justify-between shadow-lg">
     <div class="flex flex-col">
-      <span class="font-serif text-sm font-bold text-mirasoles-navy">Habitaciones</span>
-      <span class="text-[10px] text-slate-500 font-semibold">Desayuno incluido</span>
+      <span class="font-serif text-sm font-semibold text-mirasoles-dark">Habitaciones</span>
+      <span class="text-[10px] text-mirasoles-muted font-medium">Desayuno incluido</span>
     </div>
     <div class="flex items-center gap-2">
-      <a href="/reservas" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-        Cotizar
-      </a>
-      <a data-cms-whatsapp href="https://wa.me/5492262324248" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-md">
-        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.54 2.012.827 3.064.827 3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.586-5.766-5.768-5.766zm9.969 5.766c0 5.518-4.482 10-10 10-1.748 0-3.411-.452-4.887-1.258l-5.113 1.34 1.365-4.992c-.895-1.536-1.365-3.29-1.365-5.09 0-5.518 4.482-10 10-10s10 4.482 10 10z"/></svg>
-        <span>WhatsApp</span>
-      </a>
+      <a href="/reservas" class="px-3.5 py-2 rounded bg-mirasoles-canvas border border-mirasoles-border text-mirasoles-dark text-xs font-semibold">Cotizar</a>
+      <a data-cms-whatsapp href="https://wa.me/5492262324248" class="px-3.5 py-2 rounded bg-emerald-700 text-white text-xs font-semibold">WhatsApp</a>
     </div>
   </div>
 

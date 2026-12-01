@@ -30,15 +30,15 @@ const DEFAULT_HOTEL_CONTENT = {
   },
   promo: {
     active: true,
-    text: "✨ ¡Temporada en Necochea! Reservá directo por WhatsApp y asegurá 15% OFF en estadías de 5+ noches con Desayuno Buffet incluido.",
-    btnText: "Reservar por WhatsApp",
+    text: "Temporada en Necochea · Reservá directo por WhatsApp con 15% OFF en estadías de 5+ noches y Desayuno Buffet incluido.",
+    btnText: "Consultar tarifa",
     link: "https://wa.me/5492262324248?text=Hola%20Hotel%20Mirasoles%2C%20quisiera%20consultar%20por%20la%20promoci%C3%B3n%20especial%20de%20estad%C3%ADas%20largas."
   },
   hero: {
-    badge: "Hotel Costero & Familiar · Necochea",
-    title: "Donde el sonido del mar abraza tu descanso",
-    subtitle: "Despertá con el aroma del café recién tostado y nuestras medialunas artesanales. A sólo 250 metros de las amplias playas de Necochea y del místico Parque Miguel Lillo.",
-    imageUrl: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=85",
+    badge: "NECOCHEA · A 250 METROS DEL MAR",
+    title: "Calidez, descanso y hospitalidad en Necochea",
+    subtitle: "Disfrutá habitaciones luminosas con sommiers de alta densidad, Desayuno Buffet continental artesanal y la mejor ubicación cerca de la playa y el Parque Miguel Lillo.",
+    imageUrl: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=85",
     highlightOne: "Desayuno Buffet Continental Incluido",
     highlightTwo: "A 250m de la Playa y Centro Comercial",
     highlightThree: "Cocheras Propias & Wi-Fi Dedicado"
