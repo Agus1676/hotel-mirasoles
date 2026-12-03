@@ -1,9 +1,8 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { HotelContent, buildWhatsAppUrl } from '../data/hotelContent';
+import { ArrowRight, MapPin } from 'lucide-react';
+import { HotelContent } from '../data/hotelContent';
 import { HOTEL_MEDIA } from '../data/media';
-import { EDITORIAL_EASE } from './Reveal';
 
 interface HeroProps {
   content: HotelContent;
@@ -40,60 +39,51 @@ export function Hero({ content }: HeroProps) {
   };
 
   return (
-    <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-obsidian text-alabaster">
-      {/* Fullscreen Ken Burns Image */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
+    <section className="relative min-h-[82svh] md:min-h-[85svh] flex flex-col justify-end overflow-hidden bg-slate-900 text-white pt-20 pb-8 sm:pb-10">
+      {/* Bright Background Photo with Clean Scrim */}
+      <div className="absolute inset-0 z-0">
         <img
           src={content.hero.imageUrl || HOTEL_MEDIA.hero.main}
           alt={HOTEL_MEDIA.hero.alt}
-          className="w-full h-full object-cover object-center animate-ken-burns"
+          className="w-full h-full object-cover object-center"
         />
-        {/* Subtle directional scrim for crisp editorial legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/30 to-obsidian/85" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/45 to-slate-950/40" />
       </div>
 
-      {/* Top Spacer for Fixed Navbar */}
-      <div className="h-20 sm:h-24 relative z-10" />
-
-      {/* Main Editorial Title Block */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 my-auto py-10 sm:py-14">
+      {/* Compact Content + Integrated Quick Search Bar */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 space-y-6">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
-          className="max-w-3xl space-y-6"
+          transition={{ duration: 0.55 }}
+          className="max-w-2xl space-y-3"
         >
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-alabaster/80 font-medium">
-            {content.hero.badge}
-          </p>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-xs font-medium text-white">
+            <MapPin className="w-3.5 h-3.5 text-sand-gold" />
+            <span>Necochea · A 250 metros del mar</span>
+          </div>
 
-          <h1 className="font-serif font-normal text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.05] text-alabaster">
-            {content.hero.titlePrefix}
-            <em className="italic font-normal text-[#DFC49F]">{content.hero.titleItalic}</em>
-            {content.hero.titleSuffix}
+          <h1 className="font-bold text-3xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] tracking-tight text-white">
+            Tu estadía luminosa y cómoda frente a la costa de Necochea
           </h1>
 
-          <p className="text-alabaster/80 text-sm sm:text-base max-w-xl leading-relaxed font-normal">
-            {content.hero.subtitle}
+          <p className="text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed">
+            Habitaciones modernas, desayuno buffet continental incluido y atención directa las 24 hs.
           </p>
         </motion.div>
-      </div>
 
-      {/* Integrated Quick Availability Bar at Bottom of Hero */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.18, ease: EDITORIAL_EASE }}
-        className="relative z-20 max-w-7xl mx-auto w-full px-6 pb-8 sm:pb-12"
-      >
-        <form
+        {/* Compact Mobile-First Quick Availability Bar */}
+        <motion.form
           onSubmit={handleQuickConsult}
-          className="bg-alabaster/95 backdrop-blur-md text-charcoal border border-hairline p-4 sm:p-5 lg:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
+          className="bg-white/95 backdrop-blur-md text-slate-900 rounded-2xl border border-slate-200/80 shadow-[0_12px_36px_rgba(15,23,42,0.18)] p-3.5 sm:p-4 grid grid-cols-2 lg:grid-cols-12 gap-3 items-end"
         >
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <label
               htmlFor="hero-checkin"
-              className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-1.5"
+              className="block text-[11px] font-semibold text-slate-500 mb-1"
             >
               Check-in ({content.hotel.checkIn})
             </label>
@@ -103,14 +93,14 @@ export function Hero({ content }: HeroProps) {
               required
               value={checkIn}
               onChange={(e) => setCheckIn(e.target.value)}
-              className="w-full bg-transparent border-b border-hairline focus:border-bronze py-2 text-xs sm:text-sm font-medium text-charcoal focus:outline-none transition-colors"
+              className="w-full bg-ice border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:border-ocean"
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <label
               htmlFor="hero-checkout"
-              className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-1.5"
+              className="block text-[11px] font-semibold text-slate-500 mb-1"
             >
               Check-out ({content.hotel.checkOut})
             </label>
@@ -120,14 +110,14 @@ export function Hero({ content }: HeroProps) {
               required
               value={checkOut}
               onChange={(e) => setCheckOut(e.target.value)}
-              className="w-full bg-transparent border-b border-hairline focus:border-bronze py-2 text-xs sm:text-sm font-medium text-charcoal focus:outline-none transition-colors"
+              className="w-full bg-ice border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:border-ocean"
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <label
               htmlFor="hero-guests"
-              className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-1.5"
+              className="block text-[11px] font-semibold text-slate-500 mb-1"
             >
               Huéspedes
             </label>
@@ -135,7 +125,7 @@ export function Hero({ content }: HeroProps) {
               id="hero-guests"
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              className="w-full bg-transparent border-b border-hairline focus:border-bronze py-2 text-xs sm:text-sm font-medium text-charcoal focus:outline-none transition-colors cursor-pointer"
+              className="w-full bg-ice border border-slate-200 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:border-ocean cursor-pointer"
             >
               <option value="1">1 Huésped</option>
               <option value="2">2 Huéspedes</option>
@@ -145,17 +135,17 @@ export function Hero({ content }: HeroProps) {
             </select>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <button
               type="submit"
-              className="group w-full flex items-center justify-center gap-2.5 rounded-md bg-obsidian hover:bg-bronze text-alabaster py-3.5 px-5 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors duration-300 cursor-pointer"
+              className="group w-full flex items-center justify-center gap-2 bg-ocean hover:bg-ocean-dark text-white py-3 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
             >
               <span>Consultar disponibilidad</span>
-              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
             </button>
           </div>
-        </form>
-      </motion.div>
+        </motion.form>
+      </div>
     </section>
   );
 }

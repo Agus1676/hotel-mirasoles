@@ -77,22 +77,22 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
 
   if (!auth) {
     return (
-      <main className="pt-28 pb-20 px-6 bg-alabaster min-h-screen flex items-center justify-center">
+      <main className="pt-24 pb-20 px-4 sm:px-6 bg-ice min-h-screen flex items-center justify-center">
         <form
           onSubmit={handleLogin}
-          className="bg-white border border-hairline max-w-sm w-full p-8 space-y-6"
+          className="bg-white rounded-2xl border border-slate-200 shadow-sm max-w-sm w-full p-7 space-y-5"
         >
           <div className="space-y-1">
-            <span className="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold block">
+            <span className="text-xs font-semibold uppercase tracking-wider text-ocean block">
               Panel de Control CMS
             </span>
-            <h1 className="font-serif text-3xl text-charcoal">Hotel Mirasoles</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Hotel Mirasoles</h1>
           </div>
 
           <div>
             <label
               htmlFor="admin-pass"
-              className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
+              className="block text-xs font-semibold text-slate-600 mb-1.5"
             >
               Contraseña
             </label>
@@ -103,15 +103,15 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
               placeholder="Clave por defecto: mirasoles2026"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border-b border-hairline focus:border-bronze py-2 text-sm text-charcoal focus:outline-none"
+              className="w-full bg-ice border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-ocean"
             />
           </div>
 
-          {loginError && <p className="text-xs text-red-700 font-medium">{loginError}</p>}
+          {loginError && <p className="text-xs text-red-600 font-medium">{loginError}</p>}
 
           <button
             type="submit"
-            className="w-full bg-obsidian hover:bg-bronze text-alabaster py-3 text-[11px] uppercase tracking-[0.18em] font-medium transition-colors cursor-pointer"
+            className="w-full bg-ocean hover:bg-ocean-dark text-white py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
           >
             Ingresar al CMS
           </button>
