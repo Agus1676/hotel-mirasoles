@@ -8,6 +8,7 @@ import { Reveal, EDITORIAL_EASE } from './Reveal';
 interface RoomsShowcaseProps {
   content: HotelContent;
   showFilter?: boolean;
+  standalone?: boolean;
 }
 
 function RoomEditorialRow({
@@ -149,7 +150,7 @@ function RoomEditorialRow({
   );
 }
 
-export function RoomsShowcase({ content, showFilter = false }: RoomsShowcaseProps) {
+export function RoomsShowcase({ content, showFilter = false, standalone = false }: RoomsShowcaseProps) {
   const [filter, setFilter] = useState<'all' | '2' | '3' | '4+'>('all');
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
 
@@ -162,18 +163,32 @@ export function RoomsShowcase({ content, showFilter = false }: RoomsShowcaseProp
   });
 
   return (
-    <section id="habitaciones" className="py-20 sm:py-28 bg-alabaster">
+    <section
+      id="habitaciones"
+      className={`${standalone ? 'pt-10 pb-20 sm:pt-12 sm:pb-24' : 'py-20 sm:py-28'} bg-alabaster`}
+    >
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="max-w-2xl space-y-3">
               <span className="text-[11px] uppercase tracking-[0.22em] text-bronze font-semibold block">
-                Habitaciones & Suites
+                {standalone ? 'Catálogo Oficial · Necochea' : 'Habitaciones & Suites'}
               </span>
-              <h2 className="font-serif font-normal text-3xl sm:text-5xl text-charcoal leading-[1.08]">
-                Espacios luminosos para un descanso <em className="italic text-bronze">auténtico</em>
-              </h2>
+              {standalone ? (
+                <h1 className="font-serif font-normal text-4xl sm:text-6xl text-charcoal leading-[1.06] tracking-tight">
+                  Habitaciones & <em className="italic text-bronze">Suites</em>
+                </h1>
+              ) : (
+                <h2 className="font-serif font-normal text-3xl sm:text-5xl text-charcoal leading-[1.08]">
+                  Espacios luminosos para un descanso <em className="italic text-bronze">auténtico</em>
+                </h2>
+              )}
+              {standalone && (
+                <p className="text-sm text-stone-ink max-w-2xl pt-1 leading-relaxed">
+                  Todas nuestras habitaciones incluyen Desayuno Buffet continental artesanal ({content.hotel.breakfastHours}), servicio diario de mucama y Wi-Fi de fibra óptica.
+                </p>
+              )}
             </div>
 
             {!showFilter ? (

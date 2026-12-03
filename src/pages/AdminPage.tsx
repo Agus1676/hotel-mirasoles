@@ -1,6 +1,29 @@
 import { useState, FormEvent, ChangeEvent } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  BedDouble,
+  Check,
+  Download,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  HelpCircle,
+  Image as ImageIcon,
+  Layers,
+  Lock,
+  LogOut,
+  Plus,
+  RotateCcw,
+  Save,
+  Settings,
+  Star,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import {
   HotelContent,
+  RoomItem,
+  ReviewItem,
   saveHotelContent,
   resetHotelContent,
 } from '../data/hotelContent';
@@ -10,23 +33,51 @@ interface AdminPageProps {
   onUpdate: (next: HotelContent) => void;
 }
 
-type TabKey = 'general' | 'hero' | 'rooms' | 'faqs' | 'security' | 'backup';
+type TabKey =
+  | 'general'
+  | 'hero'
+  | 'rooms'
+  | 'services'
+  | 'reviews'
+  | 'faqs'
+  | 'security'
+  | 'backup';
+
+const TABS: { key: TabKey; label: string; icon: typeof Settings }[] = [
+  { key: 'general', label: 'General & Contacto', icon: Settings },
+  { key: 'hero', label: 'Portada & Esencia', icon: ImageIcon },
+  { key: 'rooms', label: 'Habitaciones & Fotos', icon: BedDouble },
+  { key: 'services', label: 'Servicios', icon: Layers },
+  { key: 'reviews', label: 'Reseñas', icon: Star },
+  { key: 'faqs', label: 'Preguntas Frecuentes', icon: HelpCircle },
+  { key: 'security', label: 'Seguridad', icon: Lock },
+  { key: 'backup', label: 'Respaldos JSON', icon: Download },
+];
 
 export function AdminPage({ content, onUpdate }: AdminPageProps) {
   const [auth, setAuth] = useState(
     () => sessionStorage.getItem('mirasoles_admin_auth') === 'true'
   );
   const [password, setPassword] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [tab, setTab] = useState<TabKey>('general');
   const [draft, setDraft] = useState<HotelContent>(content);
+  const [dirty, setDirty] = useState(false);
   const [toast, setToast] = useState('');
   const [newPass, setNewPass] = useState('');
   const [confirmPass, setConfirmPass] = useState('');
+  const [newRoomImgUrl, setNewRoomImgUrl] = useState<Record<string, string>>({});
+  const [newAmenity, setNewAmenity] = useState<Record<string, string>>({});
 
   const notify = (msg: string) => {
     setToast(msg);
-    setTimeout(() => setToast(''), 3000);
+    setTimeout(() => setToast(''), 3200);
+  };
+
+  const updateDraft = (next: HotelContent) => {
+    setDraft(next);
+    setDirty(true);
   };
 
   const handleLogin = (e: FormEvent) => {
@@ -37,13 +88,15 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
       setAuth(true);
       setLoginError('');
       setDraft(content);
+      setDirty(false);
     } else {
-      setLoginError('Contraseña incorrecta.');
+      setLoginError('Contraseña incorrecta. Por defecto: mirasoles2026');
     }
   };
 
-  const persist = (next: HotelContent, msg = 'Cambios guardados en tiempo real.') => {
+  const persist = (next: HotelContent, msg = 'Cambios publicados en el sitio.') => {
     setDraft(next);
+    setDirty(false);
     saveHotelContent(next);
     onUpdate(next);
     notify(msg);
@@ -57,7 +110,7 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
     a.download = 'mirasoles-contenido.json';
     a.click();
     URL.revokeObjectURL(url);
-    notify('Respaldo JSON descargado.');
+    notify('Respaldo mirasoles-contenido.json descargado.');
   };
 
   const handleImport = (e: ChangeEvent<HTMLInputElement>) => {
@@ -67,7 +120,7 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result));
-        persist(parsed, 'Respaldo JSON importado correctamente.');
+        persist(parsed, 'Respaldo JSON importado y aplicado.');
       } catch {
         notify('El archivo JSON no es válido.');
       }
@@ -75,18 +128,54 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
     reader.readAsText(file);
   };
 
+  const addRoom = () => {
+    const newRoom: RoomItem = {
+      id: `hab-${Date.now()}`,
+      name: 'Nueva Categoría',
+      category: 'Categoría · 2 Huéspedes',
+      capacity: 2,
+      capacityText: 'Hasta 2 personas',
+      bedConfig: '1 Cama Matrimonial',
+      area: '24 m²',
+      description: 'Descripción de la nueva habitación.',
+      priceFrom: '$ 60.000',
+      featured: true,
+      images: [
+        'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+      ],
+      amenities: ['Sommier de alta densidad', 'Smart TV 43"', 'Wi-Fi fibra óptica'],
+    };
+    updateDraft({ ...draft, rooms: [...draft.rooms, newRoom] });
+    notify('Habitación agregada al borrador. Tocá Guardar para publicar.');
+  };
+
+  const addReview = () => {
+    const item: ReviewItem = {
+      id: `rev-${Date.now()}`,
+      quote: 'Excelente estadía, muy buena atención y desayuno muy completo.',
+      author: 'Nuevo Huésped',
+      origin: 'Buenos Aires',
+      stayType: 'Estadía · Temporada',
+      rating: '5.0 / 5',
+    };
+    updateDraft({ ...draft, reviews: [...draft.reviews, item] });
+  };
+
   if (!auth) {
     return (
       <main className="pt-28 pb-20 px-6 bg-alabaster min-h-screen flex items-center justify-center">
         <form
           onSubmit={handleLogin}
-          className="bg-white border border-hairline max-w-sm w-full p-8 space-y-6"
+          className="bg-white border border-hairline rounded-xl shadow-sm max-w-md w-full p-8 sm:p-10 space-y-6"
         >
-          <div className="space-y-1">
+          <div className="space-y-2">
             <span className="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold block">
               Panel de Control CMS
             </span>
-            <h1 className="font-serif text-3xl text-charcoal">Hotel Mirasoles</h1>
+            <h1 className="font-serif text-4xl text-charcoal">Hotel Mirasoles</h1>
+            <p className="text-xs text-stone-ink leading-relaxed">
+              Administrá textos, tarifas, galerías de fotos, servicios y reseñas en tiempo real.
+            </p>
           </div>
 
           <div>
@@ -94,354 +183,1100 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
               htmlFor="admin-pass"
               className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
             >
-              Contraseña
+              Contraseña de Administrador
             </label>
-            <input
-              id="admin-pass"
-              type="password"
-              required
-              placeholder="Clave por defecto: mirasoles2026"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full border-b border-hairline focus:border-bronze py-2 text-sm text-charcoal focus:outline-none"
-            />
+            <div className="relative">
+              <input
+                id="admin-pass"
+                type={showPass ? 'text' : 'password'}
+                required
+                placeholder="Clave por defecto: mirasoles2026"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full border border-hairline rounded-md focus:border-bronze px-3.5 py-2.5 pr-10 text-sm text-charcoal bg-alabaster/40 focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPass(!showPass)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-ink hover:text-charcoal cursor-pointer"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
           </div>
 
           {loginError && <p className="text-xs text-red-700 font-medium">{loginError}</p>}
 
           <button
             type="submit"
-            className="w-full bg-obsidian hover:bg-bronze text-alabaster py-3 text-[11px] uppercase tracking-[0.18em] font-medium transition-colors cursor-pointer"
+            className="w-full rounded-md bg-obsidian hover:bg-bronze text-alabaster py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
           >
-            Ingresar al CMS
+            Ingresar al Panel CMS
           </button>
+
+          <div className="pt-3 border-t border-hairline text-center">
+            <Link to="/" className="text-xs text-stone-ink hover:text-bronze transition-colors">
+              &larr; Volver al sitio público
+            </Link>
+          </div>
         </form>
       </main>
     );
   }
 
   return (
-    <main className="pt-28 pb-20 px-6 bg-alabaster min-h-screen">
-      <div className="max-w-6xl mx-auto space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-hairline">
-          <div>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold block">
-              CMS Integrado (localStorage)
-            </span>
-            <h1 className="font-serif text-3xl sm:text-4xl text-charcoal">
+    <main className="pt-24 pb-20 px-4 sm:px-6 bg-alabaster min-h-screen">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Top Admin Bar + KPI Strip */}
+        <div className="bg-obsidian text-alabaster rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-3">
+              <span className="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold">
+                Mirasoles CMS · v{draft.version}
+              </span>
+              {dirty && (
+                <span className="text-[10px] uppercase tracking-wider bg-bronze/20 text-[#DFC49F] border border-bronze/40 px-2.5 py-0.5 rounded-full">
+                  Cambios sin guardar
+                </span>
+              )}
+            </div>
+            <h1 className="font-serif text-3xl sm:text-4xl text-alabaster">
               Administración de Contenido
             </h1>
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              sessionStorage.removeItem('mirasoles_admin_auth');
-              setAuth(false);
-            }}
-            className="text-xs uppercase tracking-[0.18em] text-stone-ink hover:text-charcoal border border-hairline px-4 py-2 self-start cursor-pointer"
-          >
-            Cerrar sesión
-          </button>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => persist(draft)}
+              className="inline-flex items-center gap-2 rounded-md bg-bronze hover:bg-bronze-dark text-white px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer"
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>Publicar cambios</span>
+            </button>
+
+            <Link
+              to="/"
+              target="_blank"
+              className="inline-flex items-center gap-2 rounded-md border border-white/20 hover:border-white/40 text-alabaster px-4 py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium transition-colors"
+            >
+              <span>Ver sitio</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => {
+                sessionStorage.removeItem('mirasoles_admin_auth');
+                setAuth(false);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-md border border-white/10 hover:border-red-400/50 text-alabaster/70 hover:text-red-300 px-3.5 py-2.5 text-[11px] uppercase tracking-[0.16em] transition-colors cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Salir</span>
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <aside className="lg:col-span-3 flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2">
-            {(
-              [
-                ['general', 'General & Contacto'],
-                ['hero', 'Portada & Hero'],
-                ['rooms', 'Habitaciones'],
-                ['faqs', 'Preguntas Frecuentes'],
-                ['security', 'Seguridad'],
-                ['backup', 'Respaldos JSON'],
-              ] as [TabKey, string][]
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setTab(key)}
-                className={`text-left px-4 py-2.5 text-xs uppercase tracking-[0.14em] font-medium border transition-colors whitespace-nowrap cursor-pointer ${
-                  tab === key
-                    ? 'bg-obsidian text-alabaster border-obsidian'
-                    : 'bg-white text-stone-ink border-hairline hover:text-charcoal'
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+        {/* 4 Summary KPI Cards */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="bg-white border border-hairline rounded-xl p-4 sm:p-5">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold block">
+              Habitaciones
+            </span>
+            <p className="font-sans font-semibold text-2xl text-charcoal mt-1">
+              {draft.rooms.length} categorías
+            </p>
+          </div>
+          <div className="bg-white border border-hairline rounded-xl p-4 sm:p-5">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold block">
+              Servicios
+            </span>
+            <p className="font-sans font-semibold text-2xl text-charcoal mt-1">
+              {draft.services.length} activos
+            </p>
+          </div>
+          <div className="bg-white border border-hairline rounded-xl p-4 sm:p-5">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold block">
+              Reseñas
+            </span>
+            <p className="font-sans font-semibold text-2xl text-charcoal mt-1">
+              {draft.reviews.length} publicadas
+            </p>
+          </div>
+          <div className="bg-white border border-hairline rounded-xl p-4 sm:p-5">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold block">
+              Sincronización
+            </span>
+            <p className="font-sans font-semibold text-sm text-emerald-700 mt-2 flex items-center gap-1.5">
+              <Check className="w-4 h-4" />
+              <span>Tiempo real (localStorage)</span>
+            </p>
+          </div>
+        </div>
+
+        {/* Sidebar Tabs + Content Workspace */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <aside className="lg:col-span-3 bg-white border border-hairline rounded-xl p-2.5 flex flex-row lg:flex-col gap-1 overflow-x-auto">
+            {TABS.map((t) => {
+              const Icon = t.icon;
+              const active = tab === t.key;
+              return (
+                <button
+                  key={t.key}
+                  type="button"
+                  onClick={() => setTab(t.key)}
+                  className={`flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                    active
+                      ? 'bg-obsidian text-alabaster'
+                      : 'text-stone-ink hover:text-charcoal hover:bg-alabaster'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-bronze' : ''}`} />
+                  <span>{t.label}</span>
+                </button>
+              );
+            })}
           </aside>
 
-          <section className="lg:col-span-9 bg-white border border-hairline p-6 sm:p-8">
+          <section className="lg:col-span-9 bg-white border border-hairline rounded-xl p-6 sm:p-8">
+            {/* TAB 1: GENERAL & CONTACTO */}
             {tab === 'general' && (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   persist(draft);
                 }}
-                className="space-y-5"
+                className="space-y-6"
               >
-                <h2 className="font-serif text-2xl text-charcoal pb-3 border-b border-hairline">
-                  Datos Generales & Contacto
-                </h2>
+                <div className="pb-4 border-b border-hairline">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                    Información General & Contacto
+                  </h2>
+                  <p className="text-xs text-stone-ink mt-1">
+                    Se refleja automáticamente en el Navbar, Cotizador, WhatsApp y Footer.
+                  </p>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
                       Nombre del Hotel
                     </label>
                     <input
                       type="text"
                       value={draft.hotel.name}
                       onChange={(e) =>
-                        setDraft({ ...draft, hotel: { ...draft.hotel, name: e.target.value } })
+                        updateDraft({ ...draft, hotel: { ...draft.hotel, name: e.target.value } })
                       }
-                      className="w-full border border-hairline px-3 py-2 text-sm"
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
-                      Dirección
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                      Dirección Postal
                     </label>
                     <input
                       type="text"
                       value={draft.hotel.address}
                       onChange={(e) =>
-                        setDraft({ ...draft, hotel: { ...draft.hotel, address: e.target.value } })
+                        updateDraft({
+                          ...draft,
+                          hotel: { ...draft.hotel, address: e.target.value },
+                        })
                       }
-                      className="w-full border border-hairline px-3 py-2 text-sm"
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
-                      Check-in
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                      Horario Check-in
                     </label>
                     <input
                       type="text"
                       value={draft.hotel.checkIn}
                       onChange={(e) =>
-                        setDraft({ ...draft, hotel: { ...draft.hotel, checkIn: e.target.value } })
+                        updateDraft({
+                          ...draft,
+                          hotel: { ...draft.hotel, checkIn: e.target.value },
+                        })
                       }
-                      className="w-full border border-hairline px-3 py-2 text-sm"
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
-                      Check-out
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                      Horario Check-out
                     </label>
                     <input
                       type="text"
                       value={draft.hotel.checkOut}
                       onChange={(e) =>
-                        setDraft({ ...draft, hotel: { ...draft.hotel, checkOut: e.target.value } })
+                        updateDraft({
+                          ...draft,
+                          hotel: { ...draft.hotel, checkOut: e.target.value },
+                        })
                       }
-                      className="w-full border border-hairline px-3 py-2 text-sm"
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                      Horario Desayuno Buffet
+                    </label>
+                    <input
+                      type="text"
+                      value={draft.hotel.breakfastHours}
+                      onChange={(e) =>
+                        updateDraft({
+                          ...draft,
+                          hotel: { ...draft.hotel, breakfastHours: e.target.value },
+                        })
+                      }
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
                       WhatsApp API (solo números)
                     </label>
                     <input
                       type="text"
                       value={draft.contact.whatsappNumber}
                       onChange={(e) =>
-                        setDraft({
+                        updateDraft({
                           ...draft,
                           contact: { ...draft.contact, whatsappNumber: e.target.value },
                         })
                       }
-                      className="w-full border border-hairline px-3 py-2 text-sm font-mono"
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm font-mono"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                      WhatsApp Visible
+                    </label>
+                    <input
+                      type="text"
+                      value={draft.contact.whatsappDisplay}
+                      onChange={(e) =>
+                        updateDraft({
+                          ...draft,
+                          contact: { ...draft.contact, whatsappDisplay: e.target.value },
+                        })
+                      }
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
                       Email Oficial
                     </label>
                     <input
                       type="email"
                       value={draft.contact.email}
                       onChange={(e) =>
-                        setDraft({
+                        updateDraft({
                           ...draft,
                           contact: { ...draft.contact, email: e.target.value },
                         })
                       }
-                      className="w-full border border-hairline px-3 py-2 text-sm"
+                      className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
                     />
                   </div>
                 </div>
-                <button
-                  type="submit"
-                  className="bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer"
-                >
-                  Guardar cambios
-                </button>
+
+                <div>
+                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                    Google Maps Embed URL
+                  </label>
+                  <input
+                    type="text"
+                    value={draft.hotel.mapEmbedUrl}
+                    onChange={(e) =>
+                      updateDraft({
+                        ...draft,
+                        hotel: { ...draft.hotel, mapEmbedUrl: e.target.value },
+                      })
+                    }
+                    className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-xs font-mono"
+                  />
+                </div>
+
+                <div className="pt-2 flex justify-end">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 rounded-md bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Guardar General & Contacto</span>
+                  </button>
+                </div>
               </form>
             )}
 
+            {/* TAB 2: PORTADA & ESENCIA */}
             {tab === 'hero' && (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   persist(draft);
                 }}
-                className="space-y-5"
+                className="space-y-6"
               >
-                <h2 className="font-serif text-2xl text-charcoal pb-3 border-b border-hairline">
-                  Portada Principal (Hero)
-                </h2>
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
-                    Etiqueta Superior
-                  </label>
-                  <input
-                    type="text"
-                    value={draft.hero.badge}
-                    onChange={(e) =>
-                      setDraft({ ...draft, hero: { ...draft.hero, badge: e.target.value } })
-                    }
-                    className="w-full border border-hairline px-3 py-2 text-sm"
-                  />
+                <div className="pb-4 border-b border-hairline">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                    Portada Principal & Sección Esencia
+                  </h2>
+                  <p className="text-xs text-stone-ink mt-1">
+                    Previsualizá las imágenes y editá los titulares de entrada.
+                  </p>
                 </div>
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
-                    Subtítulo Hero
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={draft.hero.subtitle}
-                    onChange={(e) =>
-                      setDraft({ ...draft, hero: { ...draft.hero, subtitle: e.target.value } })
-                    }
-                    className="w-full border border-hairline px-3 py-2 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
-                    Imagen Hero (URL)
-                  </label>
-                  <input
-                    type="text"
-                    value={draft.hero.imageUrl}
-                    onChange={(e) =>
-                      setDraft({ ...draft, hero: { ...draft.hero, imageUrl: e.target.value } })
-                    }
-                    className="w-full border border-hairline px-3 py-2 text-sm font-mono"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer"
-                >
-                  Guardar portada
-                </button>
-              </form>
-            )}
 
-            {tab === 'rooms' && (
-              <div className="space-y-6">
-                <h2 className="font-serif text-2xl text-charcoal pb-3 border-b border-hairline">
-                  Tarifas y Habitaciones
-                </h2>
-                {draft.rooms.map((room, idx) => (
-                  <div key={room.id} className="p-4 border border-hairline space-y-3 bg-alabaster/40">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                  <div className="md:col-span-8 space-y-4">
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                        Etiqueta Superior Hero
+                      </label>
+                      <input
+                        type="text"
+                        value={draft.hero.badge}
+                        onChange={(e) =>
+                          updateDraft({ ...draft, hero: { ...draft.hero, badge: e.target.value } })
+                        }
+                        className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
+                      />
+                    </div>
+                    <div className="grid grid-cols-3 gap-3">
                       <div>
-                        <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1">
-                          Nombre
+                        <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                          Título (Inicio)
                         </label>
                         <input
                           type="text"
-                          value={room.name}
-                          onChange={(e) => {
-                            const rooms = [...draft.rooms];
-                            rooms[idx] = { ...room, name: e.target.value };
-                            setDraft({ ...draft, rooms });
-                          }}
-                          className="w-full border border-hairline bg-white px-3 py-2 text-sm"
+                          value={draft.hero.titlePrefix}
+                          onChange={(e) =>
+                            updateDraft({
+                              ...draft,
+                              hero: { ...draft.hero, titlePrefix: e.target.value },
+                            })
+                          }
+                          className="w-full border border-hairline rounded-md px-3 py-2 text-sm"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1">
-                          Tarifa por noche
+                        <label className="block text-[10px] uppercase tracking-[0.16em] text-bronze mb-1">
+                          Palabra Cursiva
                         </label>
                         <input
                           type="text"
-                          value={room.priceFrom}
-                          onChange={(e) => {
-                            const rooms = [...draft.rooms];
-                            rooms[idx] = { ...room, priceFrom: e.target.value };
-                            setDraft({ ...draft, rooms });
-                          }}
-                          className="w-full border border-hairline bg-white px-3 py-2 text-sm"
+                          value={draft.hero.titleItalic}
+                          onChange={(e) =>
+                            updateDraft({
+                              ...draft,
+                              hero: { ...draft.hero, titleItalic: e.target.value },
+                            })
+                          }
+                          className="w-full border border-hairline rounded-md px-3 py-2 text-sm italic"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                          Título (Cierre)
+                        </label>
+                        <input
+                          type="text"
+                          value={draft.hero.titleSuffix}
+                          onChange={(e) =>
+                            updateDraft({
+                              ...draft,
+                              hero: { ...draft.hero, titleSuffix: e.target.value },
+                            })
+                          }
+                          className="w-full border border-hairline rounded-md px-3 py-2 text-sm"
                         />
                       </div>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1">
-                        Descripción
+                      <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                        Subtítulo Hero
                       </label>
                       <textarea
                         rows={2}
-                        value={room.description}
-                        onChange={(e) => {
-                          const rooms = [...draft.rooms];
-                          rooms[idx] = { ...room, description: e.target.value };
-                          setDraft({ ...draft, rooms });
-                        }}
-                        className="w-full border border-hairline bg-white px-3 py-2 text-sm"
+                        value={draft.hero.subtitle}
+                        onChange={(e) =>
+                          updateDraft({
+                            ...draft,
+                            hero: { ...draft.hero, subtitle: e.target.value },
+                          })
+                        }
+                        className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
+                        Imagen de Portada (URL)
+                      </label>
+                      <input
+                        type="text"
+                        value={draft.hero.imageUrl}
+                        onChange={(e) =>
+                          updateDraft({
+                            ...draft,
+                            hero: { ...draft.hero, imageUrl: e.target.value },
+                          })
+                        }
+                        className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-xs font-mono"
                       />
                     </div>
                   </div>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => persist(draft)}
-                  className="bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer"
-                >
-                  Guardar habitaciones
-                </button>
+
+                  <div className="md:col-span-4 space-y-2">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold block">
+                      Vista Previa Hero
+                    </span>
+                    <div className="aspect-[16/10] rounded-lg overflow-hidden border border-hairline bg-sand">
+                      <img
+                        src={draft.hero.imageUrl}
+                        alt="Preview Hero"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-6 border-t border-hairline space-y-4">
+                  <h3 className="font-sans font-semibold text-sm uppercase tracking-[0.16em] text-charcoal">
+                    Sección Esencia (Texto & 2 Fotos)
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                        Foto Principal Esencia (URL)
+                      </label>
+                      <input
+                        type="text"
+                        value={draft.essence.primaryImage}
+                        onChange={(e) =>
+                          updateDraft({
+                            ...draft,
+                            essence: { ...draft.essence, primaryImage: e.target.value },
+                          })
+                        }
+                        className="w-full border border-hairline rounded-md px-3 py-2 text-xs font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                        Foto Detalle Superpuesta (URL)
+                      </label>
+                      <input
+                        type="text"
+                        value={draft.essence.detailImage}
+                        onChange={(e) =>
+                          updateDraft({
+                            ...draft,
+                            essence: { ...draft.essence, detailImage: e.target.value },
+                          })
+                        }
+                        className="w-full border border-hairline rounded-md px-3 py-2 text-xs font-mono"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                      Párrafo Principal
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={draft.essence.body}
+                      onChange={(e) =>
+                        updateDraft({
+                          ...draft,
+                          essence: { ...draft.essence, body: e.target.value },
+                        })
+                      }
+                      className="w-full border border-hairline rounded-md px-3.5 py-2 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="pt-2 flex justify-end">
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 rounded-md bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Guardar Portada & Esencia</span>
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {/* TAB 3: HABITACIONES & GALERÍAS */}
+            {tab === 'rooms' && (
+              <div className="space-y-6">
+                <div className="pb-4 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                      Habitaciones, Tarifas & Galerías
+                    </h2>
+                    <p className="text-xs text-stone-ink mt-1">
+                      Gestioná precios, amenities y fotos de cada categoría.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={addRoom}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-charcoal hover:bg-obsidian hover:text-alabaster px-4 py-2 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer self-start"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Agregar habitación</span>
+                  </button>
+                </div>
+
+                <div className="space-y-6">
+                  {draft.rooms.map((room, idx) => (
+                    <div
+                      key={room.id}
+                      className="p-5 sm:p-6 border border-hairline rounded-xl space-y-5 bg-alabaster/40"
+                    >
+                      <div className="flex items-center justify-between gap-4 border-b border-hairline pb-3">
+                        <span className="font-sans font-semibold text-base text-charcoal">
+                          {room.name}
+                        </span>
+                        {draft.rooms.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const rooms = draft.rooms.filter((_, i) => i !== idx);
+                              updateDraft({ ...draft, rooms });
+                            }}
+                            className="inline-flex items-center gap-1 text-xs text-red-700 hover:underline cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Eliminar</span>
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                            Nombre
+                          </label>
+                          <input
+                            type="text"
+                            value={room.name}
+                            onChange={(e) => {
+                              const rooms = [...draft.rooms];
+                              rooms[idx] = { ...room, name: e.target.value };
+                              updateDraft({ ...draft, rooms });
+                            }}
+                            className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                            Tarifa por noche
+                          </label>
+                          <input
+                            type="text"
+                            value={room.priceFrom}
+                            onChange={(e) => {
+                              const rooms = [...draft.rooms];
+                              rooms[idx] = { ...room, priceFrom: e.target.value };
+                              updateDraft({ ...draft, rooms });
+                            }}
+                            className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm font-semibold"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                            Capacidad / Superficie
+                          </label>
+                          <div className="grid grid-cols-2 gap-2">
+                            <input
+                              type="number"
+                              min={1}
+                              max={8}
+                              value={room.capacity}
+                              onChange={(e) => {
+                                const rooms = [...draft.rooms];
+                                rooms[idx] = { ...room, capacity: Number(e.target.value) || 2 };
+                                updateDraft({ ...draft, rooms });
+                              }}
+                              className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm"
+                            />
+                            <input
+                              type="text"
+                              value={room.area}
+                              onChange={(e) => {
+                                const rooms = [...draft.rooms];
+                                rooms[idx] = { ...room, area: e.target.value };
+                                updateDraft({ ...draft, rooms });
+                              }}
+                              className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                            Configuración de Camas
+                          </label>
+                          <input
+                            type="text"
+                            value={room.bedConfig}
+                            onChange={(e) => {
+                              const rooms = [...draft.rooms];
+                              rooms[idx] = { ...room, bedConfig: e.target.value };
+                              updateDraft({ ...draft, rooms });
+                            }}
+                            className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                            Etiqueta Categoría
+                          </label>
+                          <input
+                            type="text"
+                            value={room.category}
+                            onChange={(e) => {
+                              const rooms = [...draft.rooms];
+                              rooms[idx] = { ...room, category: e.target.value };
+                              updateDraft({ ...draft, rooms });
+                            }}
+                            className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
+                          Descripción
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={room.description}
+                          onChange={(e) => {
+                            const rooms = [...draft.rooms];
+                            rooms[idx] = { ...room, description: e.target.value };
+                            updateDraft({ ...draft, rooms });
+                          }}
+                          className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm"
+                        />
+                      </div>
+
+                      {/* Visual Photo Gallery Manager */}
+                      <div className="space-y-2.5 pt-2 border-t border-hairline/70">
+                        <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink font-semibold">
+                          Galería de Fotos ({room.images.length})
+                        </span>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                          {room.images.map((imgUrl, imgIdx) => (
+                            <div
+                              key={imgUrl + imgIdx}
+                              className="relative aspect-[16/10] rounded-md overflow-hidden border border-hairline bg-sand group"
+                            >
+                              <img src={imgUrl} alt="" className="w-full h-full object-cover" />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const rooms = [...draft.rooms];
+                                  rooms[idx] = {
+                                    ...room,
+                                    images: room.images.filter((_, j) => j !== imgIdx),
+                                  };
+                                  updateDraft({ ...draft, rooms });
+                                }}
+                                aria-label="Quitar foto"
+                                className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-obsidian/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            placeholder="Pegar URL de nueva foto (https://... o /media/...)"
+                            value={newRoomImgUrl[room.id] || ''}
+                            onChange={(e) =>
+                              setNewRoomImgUrl({ ...newRoomImgUrl, [room.id]: e.target.value })
+                            }
+                            className="flex-1 border border-hairline rounded-md bg-white px-3 py-1.5 text-xs font-mono"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const url = (newRoomImgUrl[room.id] || '').trim();
+                              if (!url) return;
+                              const rooms = [...draft.rooms];
+                              rooms[idx] = { ...room, images: [...room.images, url] };
+                              updateDraft({ ...draft, rooms });
+                              setNewRoomImgUrl({ ...newRoomImgUrl, [room.id]: '' });
+                            }}
+                            className="px-3.5 py-1.5 rounded-md bg-obsidian text-white text-xs font-medium cursor-pointer"
+                          >
+                            + Foto
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Amenities Chips Manager */}
+                      <div className="space-y-2 pt-2 border-t border-hairline/70">
+                        <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink font-semibold">
+                          Amenities
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {room.amenities.map((am, amIdx) => (
+                            <span
+                              key={am + amIdx}
+                              className="inline-flex items-center gap-1.5 bg-white border border-hairline rounded-full px-3 py-1 text-xs text-charcoal"
+                            >
+                              <span>{am}</span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const rooms = [...draft.rooms];
+                                  rooms[idx] = {
+                                    ...room,
+                                    amenities: room.amenities.filter((_, j) => j !== amIdx),
+                                  };
+                                  updateDraft({ ...draft, rooms });
+                                }}
+                                className="text-stone-ink hover:text-red-700 cursor-pointer"
+                              >
+                                &times;
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                        <div className="flex gap-2 max-w-md">
+                          <input
+                            type="text"
+                            placeholder="Nueva amenidad (ej: Caja de seguridad)"
+                            value={newAmenity[room.id] || ''}
+                            onChange={(e) =>
+                              setNewAmenity({ ...newAmenity, [room.id]: e.target.value })
+                            }
+                            className="flex-1 border border-hairline rounded-md bg-white px-3 py-1.5 text-xs"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const val = (newAmenity[room.id] || '').trim();
+                              if (!val) return;
+                              const rooms = [...draft.rooms];
+                              rooms[idx] = { ...room, amenities: [...room.amenities, val] };
+                              updateDraft({ ...draft, rooms });
+                              setNewAmenity({ ...newAmenity, [room.id]: '' });
+                            }}
+                            className="px-3.5 py-1.5 rounded-md border border-hairline bg-white hover:border-charcoal text-xs font-medium cursor-pointer"
+                          >
+                            + Agregar
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => persist(draft)}
+                    className="inline-flex items-center gap-2 rounded-md bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Guardar Habitaciones</span>
+                  </button>
+                </div>
               </div>
             )}
 
+            {/* TAB 4: SERVICIOS */}
+            {tab === 'services' && (
+              <div className="space-y-6">
+                <div className="pb-4 border-b border-hairline">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                    Servicios & Comodidades
+                  </h2>
+                  <p className="text-xs text-stone-ink mt-1">
+                    Editá los 6 servicios mostrados en la sección interactiva.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {draft.services.map((svc, idx) => (
+                    <div
+                      key={svc.id}
+                      className="p-4 border border-hairline rounded-xl space-y-3 bg-alabaster/40"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-bronze">{svc.number}</span>
+                        <input
+                          type="text"
+                          value={svc.badge}
+                          onChange={(e) => {
+                            const services = [...draft.services];
+                            services[idx] = { ...svc, badge: e.target.value };
+                            updateDraft({ ...draft, services });
+                          }}
+                          className="border border-hairline rounded px-2 py-1 text-[11px] bg-white w-32 text-right"
+                        />
+                      </div>
+                      <input
+                        type="text"
+                        value={svc.title}
+                        onChange={(e) => {
+                          const services = [...draft.services];
+                          services[idx] = { ...svc, title: e.target.value };
+                          updateDraft({ ...draft, services });
+                        }}
+                        className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm font-semibold"
+                      />
+                      <input
+                        type="text"
+                        value={svc.subtitle}
+                        onChange={(e) => {
+                          const services = [...draft.services];
+                          services[idx] = { ...svc, subtitle: e.target.value };
+                          updateDraft({ ...draft, services });
+                        }}
+                        className="w-full border border-hairline rounded-md bg-white px-3 py-1.5 text-xs text-stone-ink"
+                      />
+                      <textarea
+                        rows={2}
+                        value={svc.description}
+                        onChange={(e) => {
+                          const services = [...draft.services];
+                          services[idx] = { ...svc, description: e.target.value };
+                          updateDraft({ ...draft, services });
+                        }}
+                        className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => persist(draft)}
+                    className="inline-flex items-center gap-2 rounded-md bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Guardar Servicios</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 5: RESEÑAS */}
+            {tab === 'reviews' && (
+              <div className="space-y-6">
+                <div className="pb-4 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                      Reseñas de Huéspedes
+                    </h2>
+                    <p className="text-xs text-stone-ink mt-1">
+                      Se muestran en el carrusel de Experiencias Reales.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={addReview}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-charcoal hover:bg-obsidian hover:text-alabaster px-4 py-2 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer self-start"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Agregar reseña</span>
+                  </button>
+                </div>
+
+                <div className="space-y-4">
+                  {draft.reviews.map((rev, idx) => (
+                    <div
+                      key={rev.id}
+                      className="p-4 border border-hairline rounded-xl space-y-3 bg-alabaster/40"
+                    >
+                      <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                        <input
+                          type="text"
+                          value={rev.author}
+                          placeholder="Autor"
+                          onChange={(e) => {
+                            const reviews = [...draft.reviews];
+                            reviews[idx] = { ...rev, author: e.target.value };
+                            updateDraft({ ...draft, reviews });
+                          }}
+                          className="border border-hairline rounded-md bg-white px-3 py-2 text-xs font-semibold"
+                        />
+                        <input
+                          type="text"
+                          value={rev.origin}
+                          placeholder="Ciudad"
+                          onChange={(e) => {
+                            const reviews = [...draft.reviews];
+                            reviews[idx] = { ...rev, origin: e.target.value };
+                            updateDraft({ ...draft, reviews });
+                          }}
+                          className="border border-hairline rounded-md bg-white px-3 py-2 text-xs"
+                        />
+                        <input
+                          type="text"
+                          value={rev.stayType}
+                          placeholder="Estadía"
+                          onChange={(e) => {
+                            const reviews = [...draft.reviews];
+                            reviews[idx] = { ...rev, stayType: e.target.value };
+                            updateDraft({ ...draft, reviews });
+                          }}
+                          className="border border-hairline rounded-md bg-white px-3 py-2 text-xs"
+                        />
+                        <div className="flex gap-2">
+                          <input
+                            type="text"
+                            value={rev.rating}
+                            onChange={(e) => {
+                              const reviews = [...draft.reviews];
+                              reviews[idx] = { ...rev, rating: e.target.value };
+                              updateDraft({ ...draft, reviews });
+                            }}
+                            className="flex-1 border border-hairline rounded-md bg-white px-3 py-2 text-xs font-semibold"
+                          />
+                          {draft.reviews.length > 1 && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                updateDraft({
+                                  ...draft,
+                                  reviews: draft.reviews.filter((_, j) => j !== idx),
+                                })
+                              }
+                              className="px-2.5 text-red-700 hover:bg-red-50 rounded-md cursor-pointer"
+                              aria-label="Eliminar reseña"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                      <textarea
+                        rows={2}
+                        value={rev.quote}
+                        onChange={(e) => {
+                          const reviews = [...draft.reviews];
+                          reviews[idx] = { ...rev, quote: e.target.value };
+                          updateDraft({ ...draft, reviews });
+                        }}
+                        className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-xs"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => persist(draft)}
+                    className="inline-flex items-center gap-2 rounded-md bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Guardar Reseñas</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* TAB 6: FAQS */}
             {tab === 'faqs' && (
               <div className="space-y-5">
-                <h2 className="font-serif text-2xl text-charcoal pb-3 border-b border-hairline">
-                  Preguntas Frecuentes
-                </h2>
+                <div className="pb-4 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                    Preguntas Frecuentes
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateDraft({
+                        ...draft,
+                        faqs: [
+                          ...draft.faqs,
+                          { q: 'Nueva pregunta frecuente', a: 'Respuesta para el huésped.' },
+                        ],
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-md border border-charcoal hover:bg-obsidian hover:text-alabaster px-4 py-2 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer self-start"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Agregar pregunta</span>
+                  </button>
+                </div>
+
                 {draft.faqs.map((faq, idx) => (
-                  <div key={idx} className="p-4 border border-hairline space-y-3 bg-alabaster/40">
-                    <input
-                      type="text"
-                      value={faq.q}
-                      onChange={(e) => {
-                        const faqs = [...draft.faqs];
-                        faqs[idx] = { ...faq, q: e.target.value };
-                        setDraft({ ...draft, faqs });
-                      }}
-                      className="w-full border border-hairline bg-white px-3 py-2 text-sm font-medium"
-                    />
+                  <div
+                    key={idx}
+                    className="p-4 border border-hairline rounded-xl space-y-3 bg-alabaster/40"
+                  >
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={faq.q}
+                        onChange={(e) => {
+                          const faqs = [...draft.faqs];
+                          faqs[idx] = { ...faq, q: e.target.value };
+                          updateDraft({ ...draft, faqs });
+                        }}
+                        className="flex-1 border border-hairline rounded-md bg-white px-3 py-2 text-sm font-medium"
+                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateDraft({
+                            ...draft,
+                            faqs: draft.faqs.filter((_, j) => j !== idx),
+                          })
+                        }
+                        className="px-2.5 text-red-700 hover:bg-red-50 rounded-md cursor-pointer"
+                        aria-label="Eliminar pregunta"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                     <textarea
                       rows={2}
                       value={faq.a}
                       onChange={(e) => {
                         const faqs = [...draft.faqs];
                         faqs[idx] = { ...faq, a: e.target.value };
-                        setDraft({ ...draft, faqs });
+                        updateDraft({ ...draft, faqs });
                       }}
-                      className="w-full border border-hairline bg-white px-3 py-2 text-sm"
+                      className="w-full border border-hairline rounded-md bg-white px-3 py-2 text-sm"
                     />
                   </div>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => persist(draft)}
-                  className="bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer"
-                >
-                  Guardar FAQs
-                </button>
+
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => persist(draft)}
+                    className="inline-flex items-center gap-2 rounded-md bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
+                  >
+                    <Save className="w-3.5 h-3.5" />
+                    <span>Guardar FAQs</span>
+                  </button>
+                </div>
               </div>
             )}
 
+            {/* TAB 7: SEGURIDAD */}
             {tab === 'security' && (
               <form
                 onSubmit={(e) => {
@@ -452,18 +1287,23 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                   }
                   persist(
                     { ...draft, security: { adminPassword: newPass } },
-                    'Contraseña actualizada.'
+                    'Contraseña actualizada correctamente.'
                   );
                   setNewPass('');
                   setConfirmPass('');
                 }}
-                className="space-y-5 max-w-sm"
+                className="space-y-5 max-w-md"
               >
-                <h2 className="font-serif text-2xl text-charcoal pb-3 border-b border-hairline">
-                  Seguridad del Panel
-                </h2>
+                <div className="pb-4 border-b border-hairline">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                    Seguridad del Panel
+                  </h2>
+                  <p className="text-xs text-stone-ink mt-1">
+                    Clave inicial por defecto: <strong>mirasoles2026</strong>
+                  </p>
+                </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
+                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
                     Nueva contraseña
                   </label>
                   <input
@@ -472,11 +1312,11 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                     minLength={6}
                     value={newPass}
                     onChange={(e) => setNewPass(e.target.value)}
-                    className="w-full border border-hairline px-3 py-2 text-sm"
+                    className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink mb-1.5">
+                  <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
                     Confirmar contraseña
                   </label>
                   <input
@@ -485,56 +1325,75 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                     minLength={6}
                     value={confirmPass}
                     onChange={(e) => setConfirmPass(e.target.value)}
-                    className="w-full border border-hairline px-3 py-2 text-sm"
+                    className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-sm"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-medium cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-md bg-obsidian hover:bg-bronze text-alabaster px-6 py-3 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors cursor-pointer"
                 >
-                  Actualizar contraseña
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Actualizar contraseña</span>
                 </button>
               </form>
             )}
 
+            {/* TAB 8: RESPALDOS JSON */}
             {tab === 'backup' && (
               <div className="space-y-6">
-                <h2 className="font-serif text-2xl text-charcoal pb-3 border-b border-hairline">
-                  Respaldos JSON & Restauración
-                </h2>
+                <div className="pb-4 border-b border-hairline">
+                  <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                    Respaldos JSON & Restauración
+                  </h2>
+                  <p className="text-xs text-stone-ink mt-1">
+                    Exportá todo el contenido del hotel para resguardarlo o migrarlo entre dispositivos.
+                  </p>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
                     type="button"
                     onClick={handleExport}
-                    className="p-5 border border-hairline bg-alabaster text-left hover:border-bronze transition-colors cursor-pointer"
+                    className="p-6 border border-hairline rounded-xl bg-alabaster text-left hover:border-bronze transition-colors cursor-pointer space-y-2"
                   >
-                    <span className="font-serif text-xl text-charcoal block">Exportar JSON</span>
-                    <span className="text-xs text-stone-ink">
-                      Descargar copia de seguridad (mirasoles-contenido.json)
+                    <Download className="w-5 h-5 text-bronze" />
+                    <span className="font-sans font-semibold text-base text-charcoal block">
+                      Exportar Backup JSON
+                    </span>
+                    <span className="text-xs text-stone-ink block">
+                      Descarga automática de <code>mirasoles-contenido.json</code>
                     </span>
                   </button>
 
-                  <label className="p-5 border border-hairline bg-alabaster text-left hover:border-bronze transition-colors cursor-pointer block">
-                    <span className="font-serif text-xl text-charcoal block">Importar JSON</span>
-                    <span className="text-xs text-stone-ink block mb-2">
-                      Restaurar desde un archivo previo
+                  <label className="p-6 border border-hairline rounded-xl bg-alabaster text-left hover:border-bronze transition-colors cursor-pointer space-y-2 block">
+                    <Upload className="w-5 h-5 text-bronze" />
+                    <span className="font-sans font-semibold text-base text-charcoal block">
+                      Importar Backup JSON
                     </span>
-                    <input type="file" accept=".json" onChange={handleImport} className="text-xs" />
+                    <span className="text-xs text-stone-ink block">
+                      Seleccioná un archivo <code>.json</code> para restaurar
+                    </span>
+                    <input type="file" accept=".json" onChange={handleImport} className="text-xs pt-1" />
                   </label>
                 </div>
 
-                <div className="pt-4 border-t border-hairline">
+                <div className="pt-4 border-t border-hairline flex items-center justify-between">
+                  <span className="text-xs text-stone-ink">
+                    ¿Querés volver a los textos e imágenes originales?
+                  </span>
                   <button
                     type="button"
                     onClick={() => {
                       const reset = resetHotelContent();
                       setDraft(reset);
+                      setDirty(false);
                       onUpdate(reset);
-                      notify('Valores de fábrica restablecidos.');
+                      notify('Valores originales de fábrica restablecidos.');
                     }}
-                    className="text-xs text-red-700 hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs text-red-700 font-medium hover:underline cursor-pointer"
                   >
-                    Restablecer valores originales de fábrica
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Restablecer valores de fábrica</span>
                   </button>
                 </div>
               </div>
@@ -544,8 +1403,9 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
       </div>
 
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-obsidian text-alabaster px-5 py-3 text-xs tracking-wide shadow-xl border border-bronze/40">
-          {toast}
+        <div className="fixed bottom-6 right-6 z-50 bg-obsidian text-alabaster px-5 py-3 rounded-md text-xs tracking-wide shadow-xl border border-bronze/40 flex items-center gap-2">
+          <Check className="w-4 h-4 text-bronze" />
+          <span>{toast}</span>
         </div>
       )}
     </main>
