@@ -32,6 +32,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <div aria-hidden="true" className="fixed inset-0 z-[5] grain-overlay" />
         <ScrollToTop />
         <Navbar content={content} />
         <Routes>

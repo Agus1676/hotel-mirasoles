@@ -55,31 +55,31 @@ export function BookingPage({ content }: PageProps) {
   };
 
   return (
-    <main className="pt-20 bg-ice min-h-screen flex flex-col justify-between">
-      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 py-10 sm:py-14">
-        <div className="mb-6 space-y-1.5">
-          <span className="text-xs font-semibold uppercase tracking-wider text-ocean block">
+    <main className="pt-24 bg-alabaster min-h-screen flex flex-col justify-between">
+      <div className="max-w-4xl mx-auto w-full px-6 py-12 sm:py-16">
+        <div className="mb-10 space-y-3">
+          <span className="text-[11px] uppercase tracking-[0.22em] text-bronze font-semibold block">
             Reserva Directa · Sin Intermediarios
           </span>
-          <h1 className="text-2xl sm:text-4xl font-bold text-slate-900">
-            Cotizador de Estadía
+          <h1 className="font-serif font-normal text-4xl sm:text-5xl text-charcoal">
+            Cotizador de <em className="italic text-bronze">Estadía</em>
           </h1>
-          <p className="text-sm text-slate-600">
-            Calculá tus noches y enviá la consulta directa a Recepción por WhatsApp.
+          <p className="text-sm text-stone-ink max-w-xl leading-relaxed">
+            Completá las fechas y tus preferencias. Calculamos las noches en vivo y preparamos tu consulta ordenada para enviarla directo a Recepción por WhatsApp.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-8 space-y-6"
+          className="bg-white border border-hairline p-6 sm:p-10 space-y-8"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
               <label
                 htmlFor="res-checkin"
-                className="block text-xs font-semibold text-slate-600 mb-1.5"
+                className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
               >
-                Ingreso (Check-in {content.hotel.checkIn})
+                Fecha de Ingreso (Check-in {content.hotel.checkIn})
               </label>
               <input
                 id="res-checkin"
@@ -87,16 +87,16 @@ export function BookingPage({ content }: PageProps) {
                 required
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
-                className="w-full bg-ice border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-ocean"
+                className="w-full border-b border-hairline focus:border-bronze py-2.5 text-sm text-charcoal bg-transparent focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="res-checkout"
-                className="block text-xs font-semibold text-slate-600 mb-1.5"
+                className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
               >
-                Egreso (Check-out {content.hotel.checkOut})
+                Fecha de Egreso (Check-out {content.hotel.checkOut})
               </label>
               <input
                 id="res-checkout"
@@ -104,52 +104,60 @@ export function BookingPage({ content }: PageProps) {
                 required
                 value={checkOut}
                 onChange={(e) => setCheckOut(e.target.value)}
-                className="w-full bg-ice border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-ocean"
+                className="w-full border-b border-hairline focus:border-bronze py-2.5 text-sm text-charcoal bg-transparent focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="bg-ocean-soft border border-ocean/15 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="bg-sand border border-hairline p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span className="text-xs font-medium text-ocean block">Duración calculada</span>
-              <p className="text-xl font-bold text-slate-900">
-                {nights > 0 ? `${nights} ${nights === 1 ? 'noche' : 'noches'}` : 'Seleccioná fechas'}
+              <span className="text-[10px] uppercase tracking-[0.2em] text-stone-ink block">
+                Duración calculada
+              </span>
+              <p className="font-serif text-2xl text-charcoal">
+                {nights > 0 ? `${nights} ${nights === 1 ? 'noche' : 'noches'}` : 'Seleccioná fechas válidas'}
               </p>
             </div>
-            <span className="text-xs font-semibold text-ocean">
-              {nights >= 5 ? '15% OFF por 5+ noches' : 'Desayuno Buffet incluido'}
+            <span className="text-xs text-bronze font-medium">
+              {nights >= 5 ? 'Aplica 15% OFF por estadía de 5+ noches' : 'Desayuno Buffet continental incluido'}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             <div>
-              <label htmlFor="res-room" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label
+                htmlFor="res-room"
+                className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
+              >
                 Habitación
               </label>
               <select
                 id="res-room"
                 value={roomName}
                 onChange={(e) => setRoomName(e.target.value)}
-                className="w-full bg-ice border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-ocean"
+                className="w-full border-b border-hairline focus:border-bronze py-2.5 text-sm text-charcoal bg-transparent focus:outline-none"
               >
                 {content.rooms.map((r) => (
                   <option key={r.id} value={r.name}>
                     {r.name}
                   </option>
                 ))}
-                <option value="Indistinto / Lo disponible">Indistinto</option>
+                <option value="Indistinto / Lo disponible">Indistinto / Lo disponible</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="res-adults" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label
+                htmlFor="res-adults"
+                className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
+              >
                 Adultos
               </label>
               <select
                 id="res-adults"
                 value={adults}
                 onChange={(e) => setAdults(e.target.value)}
-                className="w-full bg-ice border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-ocean"
+                className="w-full border-b border-hairline focus:border-bronze py-2.5 text-sm text-charcoal bg-transparent focus:outline-none"
               >
                 <option value="1">1 Adulto</option>
                 <option value="2">2 Adultos</option>
@@ -160,14 +168,17 @@ export function BookingPage({ content }: PageProps) {
             </div>
 
             <div>
-              <label htmlFor="res-children" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label
+                htmlFor="res-children"
+                className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
+              >
                 Menores
               </label>
               <select
                 id="res-children"
                 value={children}
                 onChange={(e) => setChildren(e.target.value)}
-                className="w-full bg-ice border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-ocean"
+                className="w-full border-b border-hairline focus:border-bronze py-2.5 text-sm text-charcoal bg-transparent focus:outline-none"
               >
                 <option value="0">Sin menores</option>
                 <option value="1">1 menor</option>
@@ -177,9 +188,12 @@ export function BookingPage({ content }: PageProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-end">
             <div>
-              <label htmlFor="res-name" className="block text-xs font-semibold text-slate-600 mb-1.5">
+              <label
+                htmlFor="res-name"
+                className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
+              >
                 Nombre y Apellido
               </label>
               <input
@@ -189,45 +203,48 @@ export function BookingPage({ content }: PageProps) {
                 placeholder="Ej: Carolina Rossi"
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
-                className="w-full bg-ice border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-ocean"
+                className="w-full border-b border-hairline focus:border-bronze py-2.5 text-sm text-charcoal bg-transparent focus:outline-none"
               />
             </div>
 
-            <label className="flex items-center gap-2.5 cursor-pointer pt-5 text-sm text-slate-700">
+            <label className="flex items-center gap-3 cursor-pointer py-2 text-xs sm:text-sm text-charcoal">
               <input
                 type="checkbox"
                 checked={parking}
                 onChange={(e) => setParking(e.target.checked)}
-                className="w-4 h-4 accent-ocean rounded"
+                className="w-4 h-4 accent-bronze"
               />
-              <span>Solicitar espacio de cochera</span>
+              <span>Solicitar espacio de cochera en el predio</span>
             </label>
           </div>
 
           <div>
-            <label htmlFor="res-comments" className="block text-xs font-semibold text-slate-600 mb-1.5">
+            <label
+              htmlFor="res-comments"
+              className="block text-[10px] uppercase tracking-[0.2em] text-stone-ink font-semibold mb-2"
+            >
               Observaciones (Opcional)
             </label>
             <textarea
               id="res-comments"
-              rows={2}
-              placeholder="Horario aproximado de llegada, practicuna, opciones sin TACC, etc."
+              rows={3}
+              placeholder="Horario aproximado de llegada, practicuna, opciones celíacas sin TACC, etc."
               value={comments}
               onChange={(e) => setComments(e.target.value)}
-              className="w-full bg-ice border border-slate-200 rounded-xl p-3 text-sm text-slate-900 focus:outline-none focus:border-ocean"
+              className="w-full border border-hairline focus:border-bronze p-3 text-sm text-charcoal bg-alabaster/40 focus:outline-none"
             />
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs text-slate-500">
-              WhatsApp oficial: <strong className="text-slate-900">{content.contact.whatsappDisplay}</strong>
+          <div className="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs text-stone-ink">
+              Recepción Oficial · WhatsApp <strong className="text-charcoal">{content.contact.whatsappDisplay}</strong>
             </p>
             <button
               type="submit"
-              className="group inline-flex items-center justify-center gap-2 bg-ocean hover:bg-ocean-dark text-white px-6 py-3.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
+              className="group inline-flex items-center justify-center gap-2.5 bg-obsidian hover:bg-bronze text-alabaster px-6 py-4 text-[11px] uppercase tracking-[0.18em] font-medium transition-colors cursor-pointer"
             >
               <span>Enviar consulta por WhatsApp</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
         </form>

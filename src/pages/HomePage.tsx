@@ -1,7 +1,9 @@
 import { HotelContent } from '../data/hotelContent';
 import { Hero } from '../components/Hero';
+import { HotelEssence } from '../components/HotelEssence';
 import { RoomsShowcase } from '../components/RoomsShowcase';
-import { ServicesBento } from '../components/ServicesBento';
+import { ServicesGrid } from '../components/ServicesGrid';
+import { GuestReviews } from '../components/GuestReviews';
 import { LocationAndFooter } from '../components/LocationAndFooter';
 
 interface PageProps {
@@ -12,8 +14,10 @@ export function HomePage({ content }: PageProps) {
   return (
     <main>
       <Hero content={content} />
-      <RoomsShowcase content={content} />
-      <ServicesBento content={content} />
+      <HotelEssence content={content} />
+      <RoomsShowcase content={content} showFilter={false} />
+      <ServicesGrid content={content} />
+      <GuestReviews content={content} />
       <LocationAndFooter content={content} showLocation={true} />
     </main>
   );
