@@ -1,9 +1,10 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/habitaciones", "destination": "/habitaciones.html" },
-    { "source": "/servicios", "destination": "/servicios.html" },
-    { "source": "/reservas", "destination": "/reservas.html" },
-    { "source": "/admin", "destination": "/admin.html" }
+    { "source": "/habitaciones", "destination": "/index.html" },
+    { "source": "/servicios", "destination": "/index.html" },
+    { "source": "/reservas", "destination": "/index.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -1,20 +1,29 @@
 {
   "name": "hotel-mirasoles",
-  "version": "1.0.0",
-  "description": "Sitio web institucional completo para Hotel Mirasoles (Necochea) con panel CMS en tiempo real y Clean URLs",
-  "main": "serve.js",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio web editorial boutique y CMS para Hotel Mirasoles (Necochea, Buenos Aires)",
   "scripts": {
-    "start": "node serve.js",
-    "dev": "node serve.js"
+    "dev": "vite --port 3001",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 3001",
+    "start": "vite preview --port 3001"
   },
-  "keywords": [
-    "hotel",
-    "mirasoles",
-    "necochea",
-    "cms",
-    "reservas",
-    "vercel"
-  ],
-  "author": "Hotel Mirasoles",
-  "license": "MIT"
+  "dependencies": {
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0"
+  }
 }

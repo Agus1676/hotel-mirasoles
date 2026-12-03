@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-alabaster: #F7F5F0;
+  --color-sand: #EDE8DF;
+  --color-reviews: #EFEAE0;
+  --color-card-soft: #FAF8F4;
+  --color-obsidian: #1A1917;
+  --color-charcoal: #1C1B19;
+  --color-stone-ink: #5C5852;
+  --color-bronze: #9A7B56;
+  --color-bronze-dark: #7E6241;
+  --color-olive: #3A463B;
+  --color-hairline: #DCD6CA;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background-color: #F7F5F0;
+    color: #1C1B19;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Instrument Serif ONLY for giant main display titles (h1, h2) */
+  h1, h2 {
+    font-family: "Instrument Serif", Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Plus Jakarta Sans 500/600 for card titles & UI */
+  h3, h4 {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Tactile subtle film grain texture */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Custom Ken Burns very slow motion for Hero */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-0.8%, -0.5%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 20s ease-out forwards;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns {
+    animation: none;
+  }
+}
