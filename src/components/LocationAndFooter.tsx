@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUp, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { HotelContent, buildWhatsAppUrl } from '../data/hotelContent';
 import { Reveal } from './Reveal';
 
@@ -120,34 +120,42 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
         </section>
       )}
 
-      {/* Deep Charcoal Impact Footer */}
-      <footer className="bg-obsidian text-alabaster pt-20 pb-10 border-t border-white/10">
+      {/* Senior UX/UI 4-Column Hospitality Footer */}
+      <footer className="bg-obsidian text-alabaster pt-16 pb-10 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6">
-          {/* Top CTA + Links */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/10">
-            <div className="md:col-span-5 space-y-5">
-              <span className="text-[11px] uppercase tracking-[0.22em] text-bronze font-semibold block">
-                Reserva Directa · Sin Comisiones
-              </span>
-              <h2 className="font-serif font-normal text-4xl sm:text-5xl text-alabaster leading-[1.06] tracking-tight">
-                Tu descanso frente al mar comienza acá.
-              </h2>
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noreferrer"
-                className="group relative overflow-hidden inline-flex items-center gap-3 rounded-full bg-bronze hover:bg-bronze-dark text-white px-7 py-3.5 text-[11px] uppercase tracking-[0.18em] font-semibold transition-colors duration-300"
-              >
-                <span>Consultar por WhatsApp</span>
-                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
-              </a>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+            {/* Col 1: Brand & Promise */}
+            <div className="lg:col-span-4 space-y-4">
+              <div>
+                <span className="font-serif text-3xl text-alabaster tracking-tight block leading-none">
+                  {content.hotel.name}
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold mt-2 block">
+                  Necochea · Costa Atlántica
+                </span>
+              </div>
+              <p className="text-xs text-alabaster/70 leading-relaxed max-w-sm">
+                Hospitalidad costera a 250 metros del mar y del Parque Miguel Lillo. Desayuno buffet continental artesanal incluido y atención directa todo el año.
+              </p>
+              <div className="pt-1">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2.5 rounded-md bg-bronze hover:bg-bronze-dark text-white px-5 py-3 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors duration-300"
+                >
+                  <span>Consultar disponibilidad</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </a>
+              </div>
             </div>
 
-            <div className="md:col-span-3 space-y-3 text-xs">
-              <h3 className="font-sans text-[10px] uppercase tracking-[0.22em] text-alabaster/50 font-semibold">
-                Navegación
+            {/* Col 2: Navigation */}
+            <div className="lg:col-span-2 space-y-4">
+              <h3 className="font-sans text-[10px] uppercase tracking-[0.22em] text-alabaster/45 font-semibold">
+                Explorar
               </h3>
-              <ul className="space-y-2.5 text-alabaster/80">
+              <ul className="space-y-2.5 text-xs text-alabaster/80">
                 <li>
                   <Link to="/" className="hover:text-bronze transition-colors">
                     Inicio
@@ -171,46 +179,85 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
               </ul>
             </div>
 
-            <div className="md:col-span-4 space-y-3 text-xs text-alabaster/75">
-              <h3 className="font-sans text-[10px] uppercase tracking-[0.22em] text-alabaster/50 font-semibold">
-                Datos Oficiales
+            {/* Col 3: Schedules */}
+            <div className="lg:col-span-3 space-y-4">
+              <h3 className="font-sans text-[10px] uppercase tracking-[0.22em] text-alabaster/45 font-semibold">
+                Estadía & Horarios
               </h3>
-              <p>{content.hotel.address}</p>
-              <p>
-                Check-in {content.hotel.checkIn} · Check-out {content.hotel.checkOut}
-              </p>
-              <p>
-                WhatsApp:{' '}
-                <a href={waHref} target="_blank" rel="noreferrer" className="text-alabaster hover:text-bronze">
-                  {content.contact.whatsappDisplay}
-                </a>
-              </p>
-              <p>
-                Email:{' '}
-                <a href={`mailto:${content.contact.email}`} className="text-alabaster hover:text-bronze">
-                  {content.contact.email}
-                </a>
-              </p>
+              <div className="space-y-2.5 text-xs">
+                <div className="flex items-center justify-between py-1.5 border-b border-white/10">
+                  <span className="text-alabaster/60">Check-in</span>
+                  <span className="font-medium text-alabaster">{content.hotel.checkIn}</span>
+                </div>
+                <div className="flex items-center justify-between py-1.5 border-b border-white/10">
+                  <span className="text-alabaster/60">Check-out</span>
+                  <span className="font-medium text-alabaster">{content.hotel.checkOut}</span>
+                </div>
+                <div className="flex items-center justify-between py-1.5 border-b border-white/10">
+                  <span className="text-alabaster/60">Desayuno Buffet</span>
+                  <span className="font-medium text-alabaster">{content.hotel.breakfastHours}</span>
+                </div>
+                <div className="flex items-center justify-between py-1.5">
+                  <span className="text-alabaster/60">Recepción</span>
+                  <span className="font-medium text-bronze">24 Horas</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Col 4: Contact & Address */}
+            <div className="lg:col-span-3 space-y-4">
+              <h3 className="font-sans text-[10px] uppercase tracking-[0.22em] text-alabaster/45 font-semibold">
+                Contacto Directo
+              </h3>
+              <ul className="space-y-3 text-xs text-alabaster/80">
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="w-3.5 h-3.5 text-bronze mt-0.5 shrink-0" />
+                  <span>{content.hotel.address}</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Phone className="w-3.5 h-3.5 text-bronze shrink-0" />
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-bronze transition-colors"
+                  >
+                    {content.contact.whatsappDisplay}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <Mail className="w-3.5 h-3.5 text-bronze shrink-0" />
+                  <a
+                    href={`mailto:${content.contact.email}`}
+                    className="hover:text-bronze transition-colors break-all"
+                  >
+                    {content.contact.email}
+                  </a>
+                </li>
+                <li className="flex items-center gap-2.5 text-alabaster/60">
+                  <Clock className="w-3.5 h-3.5 text-bronze shrink-0" />
+                  <span>{content.contact.receptionHours}</span>
+                </li>
+              </ul>
             </div>
           </div>
 
-          {/* Giant Editorial Brand Wordmark (Instrument Serif) */}
-          <div className="py-10 sm:py-14 border-b border-white/10 overflow-hidden">
-            <p className="font-serif font-normal text-[clamp(2.5rem,9.5vw,8.5rem)] leading-[0.9] tracking-tight text-alabaster/95 text-center select-none whitespace-nowrap">
-              HOTEL MIRASOLES
-            </p>
-          </div>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-alabaster/50">
+          {/* Clean Bottom Bar */}
+          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-alabaster/50">
             <p>&copy; 2026 Hotel Mirasoles · Necochea, Buenos Aires, Argentina.</p>
-            <div className="flex items-center gap-6">
-              <span>{content.contact.receptionHours}</span>
-              <Link
-                to="/admin"
-                className="opacity-40 hover:opacity-80 transition-opacity"
-              >
+            <div className="flex items-center gap-5">
+              <span>Trato directo sin comisiones</span>
+              <Link to="/admin" className="opacity-45 hover:opacity-90 transition-opacity">
                 Panel CMS
               </Link>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="inline-flex items-center gap-1 text-alabaster/70 hover:text-bronze transition-colors cursor-pointer"
+              >
+                <span>Subir</span>
+                <ArrowUp className="w-3 h-3" />
+              </button>
             </div>
           </div>
         </div>
