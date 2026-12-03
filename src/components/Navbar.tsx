@@ -14,7 +14,6 @@ const NAV_LINKS = [
   { to: '/habitaciones', label: 'Habitaciones' },
   { to: '/servicios', label: 'Servicios' },
   { to: '/reservas', label: 'Cotizador' },
-  { to: '/admin', label: 'Admin' },
 ];
 
 export function Navbar({ content }: NavbarProps) {
@@ -59,7 +58,11 @@ export function Navbar({ content }: NavbarProps) {
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
           {/* Brand Wordmark */}
-          <Link to="/" className="group flex items-baseline gap-2.5">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="group flex items-baseline gap-2.5"
+          >
             <span
               className={`font-serif text-2xl sm:text-[26px] font-medium tracking-tight transition-colors ${
                 useLightText ? 'text-alabaster' : 'text-charcoal'

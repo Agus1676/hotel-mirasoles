@@ -126,14 +126,19 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
             {/* Col 1: Brand & Promise */}
             <div className="lg:col-span-4 space-y-4">
-              <div>
-                <span className="font-serif text-3xl text-alabaster tracking-tight block leading-none">
+              <Link
+                to="/"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="inline-block group text-left cursor-pointer"
+                aria-label="Volver arriba"
+              >
+                <span className="font-serif text-3xl text-alabaster group-hover:text-bronze tracking-tight block leading-none transition-colors">
                   {content.hotel.name}
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold mt-2 block">
                   Necochea · Costa Atlántica
                 </span>
-              </div>
+              </Link>
               <p className="text-xs text-alabaster/70 leading-relaxed max-w-sm">
                 Hospitalidad costera a 250 metros del mar y del Parque Miguel Lillo. Desayuno buffet continental artesanal incluido y atención directa todo el año.
               </p>
@@ -247,8 +252,8 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
             <p>&copy; 2026 Hotel Mirasoles · Necochea, Buenos Aires, Argentina.</p>
             <div className="flex items-center gap-5">
               <span>Trato directo sin comisiones</span>
-              <Link to="/admin" className="opacity-45 hover:opacity-90 transition-opacity">
-                Panel CMS
+              <Link to="/admin" className="text-[10px] opacity-35 hover:opacity-85 transition-opacity">
+                Admin
               </Link>
               <button
                 type="button"
