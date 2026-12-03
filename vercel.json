@@ -1,10 +1,5 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/habitaciones", "destination": "/index.html" },
-    { "source": "/servicios", "destination": "/index.html" },
-    { "source": "/reservas", "destination": "/index.html" },
-    { "source": "/admin", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
