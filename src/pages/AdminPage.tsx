@@ -54,6 +54,41 @@ const TABS: { key: TabKey; label: string; icon: typeof Settings }[] = [
   { key: 'backup', label: 'Respaldos JSON', icon: Download },
 ];
 
+/**
+ * Compress uploaded image from PC/mobile camera roll so it fits safely in localStorage
+ */
+function compressImageToDataUrl(
+  file: File,
+  maxWidth = 1400,
+  quality = 0.82
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Formato de imagen no compatible.'));
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const width = Math.round(img.width * scale);
+        const height = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          reject(new Error('Canvas no disponible.'));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 export function AdminPage({ content, onUpdate }: AdminPageProps) {
   const [auth, setAuth] = useState(
     () => sessionStorage.getItem('mirasoles_admin_auth') === 'true'
@@ -95,11 +130,52 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
   };
 
   const persist = (next: HotelContent, msg = 'Cambios publicados en el sitio.') => {
+    const ok = saveHotelContent(next);
+    if (!ok) {
+      notify('Límite de almacenamiento del navegador alcanzado. Probá usar menos fotos o URLs externas.');
+      return;
+    }
     setDraft(next);
     setDirty(false);
-    saveHotelContent(next);
     onUpdate(next);
     notify(msg);
+  };
+
+  const handleUploadSingleImage = async (
+    e: ChangeEvent<HTMLInputElement>,
+    onResult: (dataUrl: string) => void
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      onResult(dataUrl);
+      notify('Foto cargada y optimizada. Tocá Guardar para publicar.');
+    } catch {
+      notify('No se pudo procesar la imagen seleccionada.');
+    }
+  };
+
+  const handleUploadRoomImages = async (
+    e: ChangeEvent<HTMLInputElement>,
+    roomIndex: number
+  ) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (!files.length) return;
+    try {
+      const compressed = await Promise.all(files.map((f) => compressImageToDataUrl(f)));
+      const rooms = [...draft.rooms];
+      const target = rooms[roomIndex];
+      rooms[roomIndex] = { ...target, images: [...target.images, ...compressed] };
+      updateDraft({ ...draft, rooms });
+      notify(
+        `${compressed.length} ${compressed.length === 1 ? 'foto agregada' : 'fotos agregadas'}. Tocá Guardar para publicar.`
+      );
+    } catch {
+      notify('No se pudieron procesar una o más imágenes.');
+    }
   };
 
   const handleExport = () => {
@@ -617,19 +693,35 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                     </div>
                     <div>
                       <label className="block text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold mb-1.5">
-                        Imagen de Portada (URL)
+                        Imagen de Portada (URL o subir desde dispositivo)
                       </label>
-                      <input
-                        type="text"
-                        value={draft.hero.imageUrl}
-                        onChange={(e) =>
-                          updateDraft({
-                            ...draft,
-                            hero: { ...draft.hero, imageUrl: e.target.value },
-                          })
-                        }
-                        className="w-full border border-hairline rounded-md px-3.5 py-2.5 text-xs font-mono"
-                      />
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={draft.hero.imageUrl}
+                          onChange={(e) =>
+                            updateDraft({
+                              ...draft,
+                              hero: { ...draft.hero, imageUrl: e.target.value },
+                            })
+                          }
+                          className="flex-1 min-w-0 border border-hairline rounded-md px-3.5 py-2.5 text-xs font-mono"
+                        />
+                        <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md border border-charcoal bg-alabaster hover:bg-obsidian hover:text-alabaster text-xs font-medium transition-colors cursor-pointer whitespace-nowrap">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Subir foto</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleUploadSingleImage(e, (url) =>
+                                updateDraft({ ...draft, hero: { ...draft.hero, imageUrl: url } })
+                              )
+                            }
+                          />
+                        </label>
+                      </div>
                     </div>
                   </div>
 
@@ -654,35 +746,73 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
-                        Foto Principal Esencia (URL)
+                        Foto Principal Esencia (URL o archivo)
                       </label>
-                      <input
-                        type="text"
-                        value={draft.essence.primaryImage}
-                        onChange={(e) =>
-                          updateDraft({
-                            ...draft,
-                            essence: { ...draft.essence, primaryImage: e.target.value },
-                          })
-                        }
-                        className="w-full border border-hairline rounded-md px-3 py-2 text-xs font-mono"
-                      />
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={draft.essence.primaryImage}
+                          onChange={(e) =>
+                            updateDraft({
+                              ...draft,
+                              essence: { ...draft.essence, primaryImage: e.target.value },
+                            })
+                          }
+                          className="flex-1 min-w-0 border border-hairline rounded-md px-3 py-2 text-xs font-mono"
+                        />
+                        <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-hairline bg-alabaster hover:border-charcoal text-xs font-medium cursor-pointer whitespace-nowrap">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Subir</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleUploadSingleImage(e, (url) =>
+                                updateDraft({
+                                  ...draft,
+                                  essence: { ...draft.essence, primaryImage: url },
+                                })
+                              )
+                            }
+                          />
+                        </label>
+                      </div>
                     </div>
                     <div>
                       <label className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink mb-1">
-                        Foto Detalle Superpuesta (URL)
+                        Foto Detalle Superpuesta (URL o archivo)
                       </label>
-                      <input
-                        type="text"
-                        value={draft.essence.detailImage}
-                        onChange={(e) =>
-                          updateDraft({
-                            ...draft,
-                            essence: { ...draft.essence, detailImage: e.target.value },
-                          })
-                        }
-                        className="w-full border border-hairline rounded-md px-3 py-2 text-xs font-mono"
-                      />
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          value={draft.essence.detailImage}
+                          onChange={(e) =>
+                            updateDraft({
+                              ...draft,
+                              essence: { ...draft.essence, detailImage: e.target.value },
+                            })
+                          }
+                          className="flex-1 min-w-0 border border-hairline rounded-md px-3 py-2 text-xs font-mono"
+                        />
+                        <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-hairline bg-alabaster hover:border-charcoal text-xs font-medium cursor-pointer whitespace-nowrap">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>Subir</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleUploadSingleImage(e, (url) =>
+                                updateDraft({
+                                  ...draft,
+                                  essence: { ...draft.essence, detailImage: url },
+                                })
+                              )
+                            }
+                          />
+                        </label>
+                      </div>
                     </div>
                   </div>
                   <div>
@@ -874,14 +1004,28 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                       </div>
 
                       {/* Visual Photo Gallery Manager */}
-                      <div className="space-y-2.5 pt-2 border-t border-hairline/70">
-                        <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink font-semibold">
-                          Galería de Fotos ({room.images.length})
-                        </span>
+                      <div className="space-y-3 pt-2 border-t border-hairline/70">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <span className="block text-[10px] uppercase tracking-[0.16em] text-stone-ink font-semibold">
+                            Galería de Fotos ({room.images.length})
+                          </span>
+                          <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md bg-obsidian hover:bg-bronze text-white text-xs font-medium transition-colors cursor-pointer self-start sm:self-auto">
+                            <Upload className="w-3.5 h-3.5" />
+                            <span>Subir desde PC / Celular</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="hidden"
+                              onChange={(e) => handleUploadRoomImages(e, idx)}
+                            />
+                          </label>
+                        </div>
+
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                           {room.images.map((imgUrl, imgIdx) => (
                             <div
-                              key={imgUrl + imgIdx}
+                              key={imgUrl.slice(0, 60) + imgIdx}
                               className="relative aspect-[16/10] rounded-md overflow-hidden border border-hairline bg-sand group"
                             >
                               <img src={imgUrl} alt="" className="w-full h-full object-cover" />
@@ -896,22 +1040,22 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                                   updateDraft({ ...draft, rooms });
                                 }}
                                 aria-label="Quitar foto"
-                                className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-obsidian/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                                className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-obsidian/85 text-white flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
                               >
-                                <Trash2 className="w-3 h-3" />
+                                <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </div>
                           ))}
                         </div>
-                        <div className="flex gap-2">
+                        <div className="flex flex-col sm:flex-row gap-2">
                           <input
                             type="text"
-                            placeholder="Pegar URL de nueva foto (https://... o /media/...)"
+                            placeholder="O pegá una URL (https://... o /media/...)"
                             value={newRoomImgUrl[room.id] || ''}
                             onChange={(e) =>
                               setNewRoomImgUrl({ ...newRoomImgUrl, [room.id]: e.target.value })
                             }
-                            className="flex-1 border border-hairline rounded-md bg-white px-3 py-1.5 text-xs font-mono"
+                            className="flex-1 min-w-0 border border-hairline rounded-md bg-white px-3 py-2 text-xs font-mono"
                           />
                           <button
                             type="button"
@@ -923,9 +1067,9 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                               updateDraft({ ...draft, rooms });
                               setNewRoomImgUrl({ ...newRoomImgUrl, [room.id]: '' });
                             }}
-                            className="px-3.5 py-1.5 rounded-md bg-obsidian text-white text-xs font-medium cursor-pointer"
+                            className="px-4 py-2 rounded-md border border-charcoal bg-white hover:bg-obsidian hover:text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
                           >
-                            + Foto
+                            + Agregar URL
                           </button>
                         </div>
                       </div>

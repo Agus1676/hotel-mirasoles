@@ -373,9 +373,15 @@ export function getHotelContent(): HotelContent {
   }
 }
 
-export function saveHotelContent(data: HotelContent): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  window.dispatchEvent(new CustomEvent('hotelContentUpdated', { detail: data }));
+export function saveHotelContent(data: HotelContent): boolean {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    window.dispatchEvent(new CustomEvent('hotelContentUpdated', { detail: data }));
+    return true;
+  } catch (err) {
+    console.error('Error guardando contenido en localStorage:', err);
+    return false;
+  }
 }
 
 export function resetHotelContent(): HotelContent {
