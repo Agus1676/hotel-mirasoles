@@ -349,25 +349,35 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
   ],
 };
 
+export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
+  return {
+    ...DEFAULT_HOTEL_CONTENT,
+    ...parsed,
+    hotel: { ...DEFAULT_HOTEL_CONTENT.hotel, ...(parsed.hotel || {}) },
+    contact: { ...DEFAULT_HOTEL_CONTENT.contact, ...(parsed.contact || {}) },
+    promo: { ...DEFAULT_HOTEL_CONTENT.promo, ...(parsed.promo || {}) },
+    hero: { ...DEFAULT_HOTEL_CONTENT.hero, ...(parsed.hero || {}) },
+    essence: { ...DEFAULT_HOTEL_CONTENT.essence, ...(parsed.essence || {}) },
+    rooms:
+      Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : DEFAULT_HOTEL_CONTENT.rooms,
+    services:
+      Array.isArray(parsed.services) && parsed.services.length
+        ? parsed.services
+        : DEFAULT_HOTEL_CONTENT.services,
+    reviews:
+      Array.isArray(parsed.reviews) && parsed.reviews.length
+        ? parsed.reviews
+        : DEFAULT_HOTEL_CONTENT.reviews,
+    faqs:
+      Array.isArray(parsed.faqs) && parsed.faqs.length ? parsed.faqs : DEFAULT_HOTEL_CONTENT.faqs,
+  };
+}
+
 export function getHotelContent(): HotelContent {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_HOTEL_CONTENT;
-    const parsed = JSON.parse(raw);
-    return {
-      ...DEFAULT_HOTEL_CONTENT,
-      ...parsed,
-      hotel: { ...DEFAULT_HOTEL_CONTENT.hotel, ...(parsed.hotel || {}) },
-      contact: { ...DEFAULT_HOTEL_CONTENT.contact, ...(parsed.contact || {}) },
-      promo: { ...DEFAULT_HOTEL_CONTENT.promo, ...(parsed.promo || {}) },
-      hero: { ...DEFAULT_HOTEL_CONTENT.hero, ...(parsed.hero || {}) },
-      essence: { ...DEFAULT_HOTEL_CONTENT.essence, ...(parsed.essence || {}) },
-      rooms: Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : DEFAULT_HOTEL_CONTENT.rooms,
-      services:
-        Array.isArray(parsed.services) && parsed.services.length ? parsed.services : DEFAULT_HOTEL_CONTENT.services,
-      reviews: Array.isArray(parsed.reviews) && parsed.reviews.length ? parsed.reviews : DEFAULT_HOTEL_CONTENT.reviews,
-      faqs: Array.isArray(parsed.faqs) && parsed.faqs.length ? parsed.faqs : DEFAULT_HOTEL_CONTENT.faqs,
-    };
+    return mergeWithDefaults(JSON.parse(raw));
   } catch {
     return DEFAULT_HOTEL_CONTENT;
   }
@@ -380,6 +390,103 @@ export function saveHotelContent(data: HotelContent): boolean {
     return true;
   } catch (err) {
     console.error('Error guardando contenido en localStorage:', err);
+    return false;
+  }
+}
+
+export async function fetchHotelContentFromServer(): Promise<HotelContent | null> {
+  try {
+    const res = await fetch('/api/content', { cache: 'no-store' });
+    if (!res.ok) return null;
+    const json = await res.json();
+    if (!json?.content) return null;
+    const merged = mergeWithDefaults(json.content);
+    saveHotelContent(merged);
+    return merged;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveHotelContentToServer(
+  data: HotelContent,
+  adminPassword: string
+): Promise<{ ok: boolean; error?: string; offline?: boolean }> {
+  saveHotelContent(data);
+  try {
+    const res = await fetch('/api/content', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-password': adminPassword,
+      },
+      body: JSON.stringify({ content: data }),
+    });
+    if (res.status === 401) {
+      return { ok: false, error: 'Contraseña incorrecta para guardar en SQL.' };
+    }
+    if (!res.ok) {
+      return { ok: false, offline: true, error: 'Guardado local; API SQL no disponible.' };
+    }
+    return { ok: true };
+  } catch {
+    return { ok: false, offline: true, error: 'Guardado local; sin conexión a API SQL.' };
+  }
+}
+
+export interface BookingInquiry {
+  id: number;
+  guestName: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  roomName: string;
+  adults: number;
+  children: number;
+  parking: boolean;
+  comments: string;
+  source: string;
+  createdAt: string;
+}
+
+export function submitBookingInquiry(payload: Omit<BookingInquiry, 'id' | 'createdAt'>): void {
+  try {
+    fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Non-blocking
+  }
+}
+
+export async function fetchInquiriesFromServer(adminPassword: string): Promise<BookingInquiry[]> {
+  try {
+    const res = await fetch('/api/inquiries', {
+      headers: { 'x-admin-password': adminPassword },
+      cache: 'no-store',
+    });
+    if (!res.ok) return [];
+    const json = await res.json();
+    return Array.isArray(json?.inquiries) ? json.inquiries : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function deleteInquiryFromServer(
+  id: number,
+  adminPassword: string
+): Promise<boolean> {
+  try {
+    const res = await fetch(`/api/inquiries?id=${id}`, {
+      method: 'DELETE',
+      headers: { 'x-admin-password': adminPassword },
+    });
+    return res.ok;
+  } catch {
     return false;
   }
 }

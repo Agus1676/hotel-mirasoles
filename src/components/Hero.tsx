@@ -1,7 +1,7 @@
 import { useState, FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { HotelContent, buildWhatsAppUrl } from '../data/hotelContent';
+import { HotelContent, submitBookingInquiry } from '../data/hotelContent';
 import { HOTEL_MEDIA } from '../data/media';
 import { EDITORIAL_EASE } from './Reveal';
 
@@ -29,6 +29,24 @@ export function Hero({ content }: HeroProps) {
 
   const handleQuickConsult = (e: FormEvent) => {
     e.preventDefault();
+    const start = new Date(checkIn);
+    const end = new Date(checkOut);
+    const diff =
+      !isNaN(start.getTime()) && !isNaN(end.getTime())
+        ? Math.max(1, Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)))
+        : 1;
+    submitBookingInquiry({
+      guestName: 'Consulta Rápida Hero',
+      checkIn,
+      checkOut,
+      nights: diff,
+      roomName: 'A definir',
+      adults: Number(guests) || 2,
+      children: 0,
+      parking: false,
+      comments: '',
+      source: 'hero',
+    });
     const msg =
       `Hola ${content.hotel.name}, quisiera consultar disponibilidad:%0A` +
       `• Ingreso (Check-in ${content.hotel.checkIn}): ${checkIn}%0A` +

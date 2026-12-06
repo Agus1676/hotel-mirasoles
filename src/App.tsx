@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { getHotelContent, HotelContent } from './data/hotelContent';
+import { getHotelContent, fetchHotelContentFromServer, HotelContent } from './data/hotelContent';
 import { Navbar } from './components/Navbar';
 import { HomePage } from './pages/HomePage';
 import { RoomsPage } from './pages/RoomsPage';
@@ -21,6 +21,9 @@ export function App() {
   const [content, setContent] = useState<HotelContent>(() => getHotelContent());
 
   useEffect(() => {
+    fetchHotelContentFromServer().then((serverContent) => {
+      if (serverContent) setContent(serverContent);
+    });
     const handler = (e: Event) => {
       const custom = e as CustomEvent<HotelContent>;
       if (custom.detail) setContent(custom.detail);

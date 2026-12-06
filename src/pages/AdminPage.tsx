@@ -12,6 +12,7 @@ import {
   Layers,
   Lock,
   LogOut,
+  MessageSquare,
   Plus,
   RotateCcw,
   Save,
@@ -21,10 +22,13 @@ import {
   Upload,
 } from 'lucide-react';
 import {
+  BookingInquiry,
   HotelContent,
   RoomItem,
   ReviewItem,
-  saveHotelContent,
+  deleteInquiryFromServer,
+  fetchInquiriesFromServer,
+  saveHotelContentToServer,
   resetHotelContent,
 } from '../data/hotelContent';
 
@@ -40,6 +44,7 @@ type TabKey =
   | 'services'
   | 'reviews'
   | 'faqs'
+  | 'inquiries'
   | 'security'
   | 'backup';
 
@@ -50,6 +55,7 @@ const TABS: { key: TabKey; label: string; icon: typeof Settings }[] = [
   { key: 'services', label: 'Servicios', icon: Layers },
   { key: 'reviews', label: 'Reseñas', icon: Star },
   { key: 'faqs', label: 'Preguntas Frecuentes', icon: HelpCircle },
+  { key: 'inquiries', label: 'Consultas (SQL)', icon: MessageSquare },
   { key: 'security', label: 'Seguridad', icon: Lock },
   { key: 'backup', label: 'Respaldos JSON', icon: Download },
 ];
@@ -104,6 +110,20 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
   const [confirmPass, setConfirmPass] = useState('');
   const [newRoomImgUrl, setNewRoomImgUrl] = useState<Record<string, string>>({});
   const [newAmenity, setNewAmenity] = useState<Record<string, string>>({});
+  const [inquiries, setInquiries] = useState<BookingInquiry[]>([]);
+  const [loadingInquiries, setLoadingInquiries] = useState(false);
+
+  const loadInquiries = async (passOverride?: string) => {
+    const pass =
+      passOverride ||
+      sessionStorage.getItem('mirasoles_admin_pass') ||
+      content.security?.adminPassword ||
+      'mirasoles2026';
+    setLoadingInquiries(true);
+    const list = await fetchInquiriesFromServer(pass);
+    setInquiries(list);
+    setLoadingInquiries(false);
+  };
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -120,25 +140,34 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
     const expected = content.security?.adminPassword || 'mirasoles2026';
     if (password.trim() === expected) {
       sessionStorage.setItem('mirasoles_admin_auth', 'true');
+      sessionStorage.setItem('mirasoles_admin_pass', password.trim());
       setAuth(true);
       setLoginError('');
       setDraft(content);
       setDirty(false);
+      loadInquiries(password.trim());
     } else {
       setLoginError('Contraseña incorrecta. Por defecto: mirasoles2026');
     }
   };
 
-  const persist = (next: HotelContent, msg = 'Cambios publicados en el sitio.') => {
-    const ok = saveHotelContent(next);
-    if (!ok) {
-      notify('Límite de almacenamiento del navegador alcanzado. Probá usar menos fotos o URLs externas.');
+  const persist = async (next: HotelContent, msg = 'Cambios publicados en PostgreSQL.') => {
+    const adminPass =
+      sessionStorage.getItem('mirasoles_admin_pass') ||
+      content.security?.adminPassword ||
+      'mirasoles2026';
+    const result = await saveHotelContentToServer(next, adminPass);
+    if (!result.ok && !result.offline) {
+      notify(result.error || 'Error guardando en PostgreSQL.');
       return;
+    }
+    if (next.security?.adminPassword) {
+      sessionStorage.setItem('mirasoles_admin_pass', next.security.adminPassword);
     }
     setDraft(next);
     setDirty(false);
     onUpdate(next);
-    notify(msg);
+    notify(result.offline ? 'Guardado local (API SQL solo en Vercel).' : msg);
   };
 
   const handleUploadSingleImage = async (
@@ -383,11 +412,11 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
           </div>
           <div className="bg-white border border-hairline rounded-xl p-4 sm:p-5">
             <span className="text-[10px] uppercase tracking-[0.18em] text-stone-ink font-semibold block">
-              Sincronización
+              Base de Datos SQL
             </span>
             <p className="font-sans font-semibold text-sm text-emerald-700 mt-2 flex items-center gap-1.5">
               <Check className="w-4 h-4" />
-              <span>Tiempo real (localStorage)</span>
+              <span>PostgreSQL (Neon SQL)</span>
             </p>
           </div>
         </div>
@@ -402,7 +431,10 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
                 <button
                   key={t.key}
                   type="button"
-                  onClick={() => setTab(t.key)}
+                  onClick={() => {
+                    setTab(t.key);
+                    if (t.key === 'inquiries') loadInquiries();
+                  }}
                   className={`flex items-center gap-3 text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     active
                       ? 'bg-obsidian text-alabaster'
@@ -1420,7 +1452,90 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
               </div>
             )}
 
-            {/* TAB 7: SEGURIDAD */}
+            {/* TAB 7: CONSULTAS SQL */}
+            {tab === 'inquiries' && (
+              <div className="space-y-5">
+                <div className="pb-4 border-b border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h2 className="font-serif text-2xl sm:text-3xl text-charcoal">
+                      Historial de Consultas (Neon SQL)
+                    </h2>
+                    <p className="text-xs text-stone-ink mt-1">
+                      Consultas enviadas desde el Hero y el Cotizador antes de abrir WhatsApp.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => loadInquiries()}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-charcoal hover:bg-obsidian hover:text-alabaster px-4 py-2 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer self-start"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Actualizar</span>
+                  </button>
+                </div>
+
+                {loadingInquiries ? (
+                  <p className="text-xs text-stone-ink py-6">Cargando consultas desde PostgreSQL...</p>
+                ) : inquiries.length === 0 ? (
+                  <div className="p-6 border border-hairline rounded-xl bg-alabaster/40 text-xs text-stone-ink">
+                    Todavía no hay consultas registradas en la base de datos. Cuando un huésped consulte desde el Hero o `/reservas`, aparecerán acá automáticamente.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {inquiries.map((inq) => (
+                      <div
+                        key={inq.id}
+                        className="p-4 border border-hairline rounded-xl bg-alabaster/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-sans font-semibold text-sm text-charcoal">
+                              {inq.guestName}
+                            </span>
+                            <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white border border-hairline text-bronze font-semibold">
+                              {inq.source}
+                            </span>
+                            {inq.parking && (
+                              <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-white border border-hairline text-charcoal">
+                                Con cochera
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-stone-ink">
+                            {inq.checkIn} &rarr; {inq.checkOut} ({inq.nights}{' '}
+                            {inq.nights === 1 ? 'noche' : 'noches'}) · {inq.roomName} · {inq.adults}{' '}
+                            adultos{inq.children > 0 ? ` + ${inq.children} menores` : ''}
+                          </p>
+                          {inq.comments && (
+                            <p className="text-xs text-charcoal/80 italic">“{inq.comments}”</p>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const pass =
+                              sessionStorage.getItem('mirasoles_admin_pass') ||
+                              content.security?.adminPassword ||
+                              'mirasoles2026';
+                            const ok = await deleteInquiryFromServer(inq.id, pass);
+                            if (ok) {
+                              setInquiries((prev) => prev.filter((x) => x.id !== inq.id));
+                              notify('Consulta eliminada.');
+                            }
+                          }}
+                          className="text-xs text-red-700 hover:underline inline-flex items-center gap-1 self-start sm:self-center cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>Eliminar</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* TAB 8: SEGURIDAD */}
             {tab === 'security' && (
               <form
                 onSubmit={(e) => {

@@ -1,6 +1,6 @@
 import { useState, useMemo, FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { HotelContent } from '../data/hotelContent';
+import { HotelContent, submitBookingInquiry } from '../data/hotelContent';
 import { LocationAndFooter } from '../components/LocationAndFooter';
 
 interface PageProps {
@@ -40,6 +40,18 @@ export function BookingPage({ content }: PageProps) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    submitBookingInquiry({
+      guestName: guestName || 'Consulta Web',
+      checkIn,
+      checkOut,
+      nights: nights || 1,
+      roomName,
+      adults: Number(adults) || 2,
+      children: Number(children) || 0,
+      parking,
+      comments: comments.trim(),
+      source: 'cotizador',
+    });
     const message =
       `Hola ${content.hotel.name}, solicito cotización y disponibilidad:%0A` +
       `• Titular: ${guestName || 'Sin especificar'}%0A` +
