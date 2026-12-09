@@ -65,8 +65,8 @@ const TABS: { key: TabKey; label: string; icon: typeof Settings }[] = [
  */
 function compressImageToDataUrl(
   file: File,
-  maxWidth = 1400,
-  quality = 0.82
+  maxWidth = 1000,
+  quality = 0.72
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();

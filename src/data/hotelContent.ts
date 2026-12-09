@@ -425,8 +425,18 @@ export async function saveHotelContentToServer(
     if (res.status === 401) {
       return { ok: false, error: 'Contraseña incorrecta para guardar en SQL.' };
     }
+    if (res.status === 413) {
+      return {
+        ok: false,
+        error: 'Las fotos pesan demasiado juntas (límite 4.5 MB). Eliminá alguna foto o subí menos a la vez.',
+      };
+    }
     if (!res.ok) {
-      return { ok: false, offline: true, error: 'Guardado local; API SQL no disponible.' };
+      return {
+        ok: false,
+        offline: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1',
+        error: `Error del servidor SQL (HTTP ${res.status}).`,
+      };
     }
     return { ok: true };
   } catch {
