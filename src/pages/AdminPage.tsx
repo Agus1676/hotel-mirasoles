@@ -248,7 +248,7 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
       images: [
         'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
       ],
-      amenities: ['Sommier de alta densidad', 'Smart TV 43"', 'Wi-Fi fibra óptica'],
+      amenities: ['Sommier de alta densidad', 'TV LCD con cable', 'Wi-Fi fibra óptica'],
     };
     updateDraft({ ...draft, rooms: [...draft.rooms, newRoom] });
     notify('Habitación agregada al borrador. Tocá Guardar para publicar.');

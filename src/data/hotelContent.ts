@@ -161,7 +161,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       images: [...HOTEL_MEDIA.rooms.dobleMatrimonial],
       amenities: [
         'Sommier King Size de resortes pocket',
-        'Smart TV 43" con Flow y cable HD',
+        'TV LCD con televisión por cable',
         'Climatización split frío/calor individual',
         'Frigobar silencioso',
         'Baño privado con secador de pelo',
@@ -184,7 +184,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       amenities: [
         '2 Sommiers individuales de alta densidad',
         'Escritorio de trabajo y luz de lectura',
-        'Smart TV 43" con Flow',
+        'TV LCD con televisión por cable',
         'Aire acondicionado frío/calor',
         'Wi-Fi libre de alta velocidad',
         'Servicio diario de mucama',
@@ -206,7 +206,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       amenities: [
         'Configuración versátil de camas sommier',
         'Frigobar y pava eléctrica',
-        'Smart TV 43" con cable digital',
+        'TV LCD con televisión por cable',
         'Climatización split frío/calor',
         'Baño privado amplio',
         'Caja de seguridad digital',
@@ -221,17 +221,17 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       bedConfig: 'Dormitorio Matrimonial + Dormitorio Triple',
       area: '40 m²',
       description:
-        'Dos ambientes independientes conectados que garantizan privacidad para los adultos y espacio cómodo para los chicos. La favorita de las familias que eligen Necochea.',
+        'Amplia suite de dos ambientes comunicados con balcón privado y luminosa vista al frente sobre la calle. Brinda privacidad para los adultos y total comodidad para toda la familia en Necochea.',
       priceFrom: '$ 98.000',
       featured: true,
       images: [...HOTEL_MEDIA.rooms.departamentoFamiliar],
       amenities: [
         '2 Dormitorios comunicados independientes',
-        '2 Smart TVs (uno por ambiente)',
+        'Balcón privado con vista a la calle',
+        '2 TVs LCD con cable (uno por ambiente)',
         'Climatización individual en ambos sectores',
         'Frigobar y microondas',
         'Baño completo con antebaño',
-        'Prioridad de cochera cubierta',
       ],
     },
   ],
