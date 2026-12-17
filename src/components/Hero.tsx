@@ -26,6 +26,12 @@ export function Hero({ content }: HeroProps) {
   const [checkIn, setCheckIn] = useState(defaults.inStr);
   const [checkOut, setCheckOut] = useState(defaults.outStr);
   const [guests, setGuests] = useState('2');
+  const [showFacadeMain, setShowFacadeMain] = useState(false);
+
+  const primaryPhoto = content.hero.imageUrl || HOTEL_MEDIA.hero.main;
+  const facadePhoto = '/media/fachada-hotel.jpg';
+  const mainSrc = showFacadeMain ? facadePhoto : primaryPhoto;
+  const secondarySrc = showFacadeMain ? primaryPhoto : facadePhoto;
 
   const handleQuickConsult = (e: FormEvent) => {
     e.preventDefault();
@@ -59,42 +65,74 @@ export function Hero({ content }: HeroProps) {
 
   return (
     <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-obsidian text-alabaster">
-      {/* Fullscreen Ken Burns Image */}
-      <div className="absolute inset-0 z-0 overflow-hidden">
-        <img
-          src={content.hero.imageUrl || HOTEL_MEDIA.hero.main}
-          alt={HOTEL_MEDIA.hero.alt}
-          className="w-full h-full object-cover object-center animate-ken-burns"
-        />
-        {/* Subtle directional scrim for crisp editorial legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-obsidian/55 via-obsidian/30 to-obsidian/85" />
-      </div>
+      {/* Subtle Ambient Warm Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(154,123,86,0.14),transparent_55%)]"
+      />
 
       {/* Top Spacer for Fixed Navbar */}
       <div className="h-20 sm:h-24 relative z-10" />
 
-      {/* Main Editorial Title Block */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 my-auto py-10 sm:py-14">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
-          className="max-w-3xl space-y-6"
-        >
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-alabaster/80 font-medium">
-            {content.hero.badge}
-          </p>
+      {/* Main Split Editorial Hero (Crisp Framed Photos, Zero Pixelation) */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 my-auto py-8 sm:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Editorial Copy */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <p className="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-bronze font-semibold">
+              {content.hero.badge}
+            </p>
 
-          <h1 className="font-serif font-normal text-4xl sm:text-6xl lg:text-[4.5rem] leading-[1.05] text-alabaster">
-            {content.hero.titlePrefix}
-            <em className="italic font-normal text-[#DFC49F]">{content.hero.titleItalic}</em>
-            {content.hero.titleSuffix}
-          </h1>
+            <h1 className="font-serif font-normal text-4xl sm:text-5xl xl:text-[4.1rem] leading-[1.06] text-alabaster">
+              {content.hero.titlePrefix}
+              <em className="italic font-normal text-[#DFC49F]">{content.hero.titleItalic}</em>
+              {content.hero.titleSuffix}
+            </h1>
 
-          <p className="text-alabaster/80 text-sm sm:text-base max-w-xl leading-relaxed font-normal">
-            {content.hero.subtitle}
-          </p>
-        </motion.div>
+            <p className="text-alabaster/75 text-sm sm:text-base max-w-xl leading-relaxed font-normal">
+              {content.hero.subtitle}
+            </p>
+          </motion.div>
+
+          {/* Right: Framed Dual-Photo Showcase (keeps photos crisp at natural resolution) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.12, ease: EDITORIAL_EASE }}
+            className="lg:col-span-6 relative pb-4 sm:pb-6"
+          >
+            <div className="relative aspect-[16/11] w-full rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-charcoal">
+              <img
+                src={mainSrc}
+                alt={showFacadeMain ? 'Fachada exterior de Hotel Los Mirasoles en Necochea' : HOTEL_MEDIA.hero.alt}
+                className="w-full h-full object-cover object-center transition-opacity duration-500"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/35 via-transparent to-transparent" />
+            </div>
+
+            {/* Interactive Secondary Photo Inset (swap between interior & facade) */}
+            <button
+              type="button"
+              onClick={() => setShowFacadeMain((prev) => !prev)}
+              aria-label={showFacadeMain ? 'Ver foto principal del hotel' : 'Ver fachada del hotel'}
+              className="group absolute bottom-0 left-3 sm:-left-5 w-36 sm:w-48 aspect-[16/10] rounded-lg overflow-hidden border-2 border-obsidian shadow-2xl bg-charcoal cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+            >
+              <img
+                src={secondarySrc}
+                alt={showFacadeMain ? HOTEL_MEDIA.hero.alt : 'Fachada exterior de Hotel Los Mirasoles'}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute inset-x-0 bottom-0 bg-obsidian/80 backdrop-blur-xs text-[9px] uppercase tracking-[0.18em] text-alabaster/90 py-1 px-2 text-center">
+                {showFacadeMain ? 'Ver interior' : 'Ver fachada'}
+              </span>
+            </button>
+          </motion.div>
+        </div>
       </div>
 
       {/* Integrated Quick Availability Bar at Bottom of Hero */}
