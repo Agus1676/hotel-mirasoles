@@ -350,16 +350,61 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
 };
 
 export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
+  const mergedHotel = { ...DEFAULT_HOTEL_CONTENT.hotel, ...(parsed.hotel || {}) };
+  if (!mergedHotel.name || mergedHotel.name.trim() === 'Hotel Mirasoles') {
+    mergedHotel.name = 'Hotel Los Mirasoles';
+  }
+  if (mergedHotel.description?.includes('Hotel Mirasoles')) {
+    mergedHotel.description = mergedHotel.description.replace(/Hotel Mirasoles/g, 'Hotel Los Mirasoles');
+  }
+
+  const mergedEssence = { ...DEFAULT_HOTEL_CONTENT.essence, ...(parsed.essence || {}) };
+  if (mergedEssence.body?.includes('Hotel Mirasoles')) {
+    mergedEssence.body = mergedEssence.body.replace(/Hotel Mirasoles/g, 'Hotel Los Mirasoles');
+  }
+
+  const rawRooms =
+    Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : DEFAULT_HOTEL_CONTENT.rooms;
+  const migratedRooms = rawRooms.map((room) => {
+    const isSuite = room.id === 'departamento-familiar';
+    const updatedAmenities = (room.amenities || []).map((item) => {
+      if (/smart\s*tv|tv\s*lcd/i.test(item)) {
+        return isSuite
+          ? '2 TVs pantalla plana con cable (uno por ambiente)'
+          : 'TV pantalla plana con cable';
+      }
+      if (isSuite && /balc[oó]n privado/i.test(item) && !/calle\s*4/i.test(item)) {
+        return 'Balcón privado con vista a la calle 4';
+      }
+      return item;
+    });
+
+    if (isSuite && !updatedAmenities.some((item) => /calle\s*4/i.test(item))) {
+      updatedAmenities.splice(1, 0, 'Balcón privado con vista a la calle 4');
+    }
+
+    const updatedDescription =
+      isSuite && room.description && !/calle\s*4/i.test(room.description)
+        ? DEFAULT_HOTEL_CONTENT.rooms.find((r) => r.id === 'departamento-familiar')?.description ||
+          room.description
+        : room.description;
+
+    return {
+      ...room,
+      description: updatedDescription,
+      amenities: updatedAmenities,
+    };
+  });
+
   return {
     ...DEFAULT_HOTEL_CONTENT,
     ...parsed,
-    hotel: { ...DEFAULT_HOTEL_CONTENT.hotel, ...(parsed.hotel || {}) },
+    hotel: mergedHotel,
     contact: { ...DEFAULT_HOTEL_CONTENT.contact, ...(parsed.contact || {}) },
     promo: { ...DEFAULT_HOTEL_CONTENT.promo, ...(parsed.promo || {}) },
     hero: { ...DEFAULT_HOTEL_CONTENT.hero, ...(parsed.hero || {}) },
-    essence: { ...DEFAULT_HOTEL_CONTENT.essence, ...(parsed.essence || {}) },
-    rooms:
-      Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : DEFAULT_HOTEL_CONTENT.rooms,
+    essence: mergedEssence,
+    rooms: migratedRooms,
     services:
       Array.isArray(parsed.services) && parsed.services.length
         ? parsed.services
