@@ -61,20 +61,26 @@ const TABS: { key: TabKey; label: string; icon: typeof Settings }[] = [
 ];
 
 /**
- * Compress uploaded image from PC/mobile camera roll so it fits safely in localStorage
+ * Optimize uploaded image only if needed, preserving original quality when size/dimensions are already web-friendly
  */
 function compressImageToDataUrl(
   file: File,
-  maxWidth = 1000,
-  quality = 0.72
+  maxWidth = 1800,
+  quality = 0.88,
+  skipBelowBytes = 800_000
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('No se pudo leer el archivo.'));
     reader.onload = () => {
+      const originalDataUrl = String(reader.result);
       const img = new Image();
       img.onerror = () => reject(new Error('Formato de imagen no compatible.'));
       img.onload = () => {
+        if (img.width <= maxWidth && file.size <= skipBelowBytes) {
+          resolve(originalDataUrl);
+          return;
+        }
         const scale = img.width > maxWidth ? maxWidth / img.width : 1;
         const width = Math.round(img.width * scale);
         const height = Math.round(img.height * scale);
@@ -86,10 +92,12 @@ function compressImageToDataUrl(
           reject(new Error('Canvas no disponible.'));
           return;
         }
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL('image/jpeg', quality));
       };
-      img.src = String(reader.result);
+      img.src = originalDataUrl;
     };
     reader.readAsDataURL(file);
   });
@@ -178,9 +186,9 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
     e.target.value = '';
     if (!file) return;
     try {
-      const dataUrl = await compressImageToDataUrl(file);
+      const dataUrl = await compressImageToDataUrl(file, 2400, 0.92, 1_500_000);
       onResult(dataUrl);
-      notify('Foto cargada y optimizada. Tocá Guardar para publicar.');
+      notify('Foto cargada en alta calidad. Tocá Guardar para publicar.');
     } catch {
       notify('No se pudo procesar la imagen seleccionada.');
     }
@@ -194,7 +202,9 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
     e.target.value = '';
     if (!files.length) return;
     try {
-      const compressed = await Promise.all(files.map((f) => compressImageToDataUrl(f)));
+      const compressed = await Promise.all(
+        files.map((f) => compressImageToDataUrl(f, 1800, 0.88, 800_000))
+      );
       const rooms = [...draft.rooms];
       const target = rooms[roomIndex];
       rooms[roomIndex] = { ...target, images: [...target.images, ...compressed] };
