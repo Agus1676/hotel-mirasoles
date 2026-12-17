@@ -74,6 +74,7 @@ function RoomEditorialRow({
                   <ChevronRight className="w-4 h-4 stroke-[1.5]" />
                 </button>
                 <div className="absolute bottom-4 right-4 bg-obsidian/75 backdrop-blur-sm text-alabaster text-[10px] uppercase tracking-[0.2em] px-3 py-1.5">
+                  {currentVariant ? `${currentVariant.label} · ` : ''}
                   {String(activeImg + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
                 </div>
               </>

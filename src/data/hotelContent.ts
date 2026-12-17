@@ -174,50 +174,6 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       ],
     },
     {
-      id: 'doble-twin',
-      name: 'Habitación Doble Twin',
-      category: 'Amigos & Trabajo · 2 Huéspedes',
-      capacity: 2,
-      capacityText: 'Hasta 2 personas',
-      bedConfig: '2 Sommiers Individuales 0.90m',
-      area: '22 m²',
-      description:
-        'Distribución práctica y luminosa con dos sommiers individuales independientes, escritorio de apoyo y excelente circulación para escapadas compartidas o viajes de trabajo.',
-      priceFrom: '$ 55.000',
-      featured: true,
-      images: [...HOTEL_MEDIA.rooms.dobleTwin],
-      amenities: [
-        '2 Sommiers individuales de alta densidad',
-        'Escritorio de trabajo y luz de lectura',
-        'TV pantalla plana con cable',
-        'Aire acondicionado frío/calor',
-        'Wi-Fi libre de alta velocidad',
-        'Servicio diario de mucama',
-      ],
-    },
-    {
-      id: 'triple-superior',
-      name: 'Habitación Triple Superior',
-      category: 'Grupos & Familias · 3 Huéspedes',
-      capacity: 3,
-      capacityText: 'Hasta 3 personas',
-      bedConfig: '1 Matrimonial + 1 Individual',
-      area: '28 m²',
-      description:
-        'Amplitud real para tres huéspedes sin resignar comodidad. Placard generoso, pava eléctrica para el mate de la tarde y baño completo con ventilación natural.',
-      priceFrom: '$ 78.000',
-      featured: true,
-      images: [...HOTEL_MEDIA.rooms.tripleSuperior],
-      amenities: [
-        'Configuración versátil de camas sommier',
-        'Frigobar y pava eléctrica',
-        'TV pantalla plana con cable',
-        'Climatización split frío/calor',
-        'Baño privado amplio',
-        'Caja de seguridad digital',
-      ],
-    },
-    {
       id: 'triple-familiar',
       name: 'Habitación Triple Familiar',
       category: 'Familias & Grupos · 3 Huéspedes',
@@ -410,7 +366,10 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
 
   const rawRooms =
     Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : DEFAULT_HOTEL_CONTENT.rooms;
-  const migratedRooms: RoomItem[] = rawRooms.map((room): RoomItem => {
+  const filteredRawRooms = rawRooms.filter(
+    (room) => room.id !== 'doble-twin' && room.id !== 'triple-superior'
+  );
+  const migratedRooms: RoomItem[] = filteredRawRooms.map((room): RoomItem => {
     const isSuite = room.id === 'departamento-familiar';
     const updatedAmenities = (room.amenities || []).map((item) => {
       if (/smart\s*tv|tv\s*lcd/i.test(item)) {
