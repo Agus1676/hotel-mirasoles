@@ -30,20 +30,16 @@ export const HOTEL_MEDIA = {
       alt: 'Playas de Necochea a 250 metros de Hotel Los Mirasoles',
     },
     cocheras: {
-      src: 'https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=85',
-      alt: 'Cocheras cubiertas y semicubiertas dentro del predio del hotel',
-    },
-    wifi: {
-      src: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=85',
-      alt: 'Espacio de descanso y escritorio con Wi-Fi de fibra óptica',
+      src: '/media/fachada-hotel.jpg',
+      alt: 'Frente y acceso a cocheras de Hotel Los Mirasoles',
     },
     recepcion: {
-      src: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
-      alt: 'Recepción cálida con atención las 24 horas en Hotel Los Mirasoles',
+      src: '/media/salon-mirasoles.jpg',
+      alt: 'Salón y recepción con atención las 24 horas en Hotel Los Mirasoles',
     },
     mucama: {
-      src: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
-      alt: 'Servicio diario de mucama y ropa blanca de algodón de percal',
+      src: '/media/matrimonial-1.jpg',
+      alt: 'Servicio diario de mucama y habitaciones impecables',
     },
   } as Record<string, { src: string; alt: string }>,
   rooms: {

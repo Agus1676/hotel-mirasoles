@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Car, Clock, Coffee, MapPin, Sparkles, Wifi } from 'lucide-react';
-import { HotelContent } from '../data/hotelContent';
+import { ArrowRight, Car, Clock, Coffee, MapPin, Sparkles } from 'lucide-react';
+import { HotelContent, ServiceItem } from '../data/hotelContent';
 import { HOTEL_MEDIA } from '../data/media';
 import { Reveal, EDITORIAL_EASE } from './Reveal';
 
@@ -14,17 +14,29 @@ const SERVICE_ICONS: Record<string, typeof Coffee> = {
   'desayuno-buffet': Coffee,
   ubicacion: MapPin,
   cocheras: Car,
-  wifi: Wifi,
   recepcion: Clock,
   mucama: Sparkles,
 };
+
+function resolveServiceKey(service?: ServiceItem): string {
+  if (!service) return 'desayuno-buffet';
+  if (HOTEL_MEDIA.services[service.id]) return service.id;
+  const text = `${service.id} ${service.title}`.toLowerCase();
+  if (text.includes('desayuno')) return 'desayuno-buffet';
+  if (text.includes('cochera') || text.includes('estacionamiento')) return 'cocheras';
+  if (text.includes('recepci') || text.includes('24')) return 'recepcion';
+  if (text.includes('mucama') || text.includes('limpieza')) return 'mucama';
+  if (text.includes('turis') || text.includes('ubicaci') || text.includes('playa')) return 'ubicacion';
+  return 'desayuno-buffet';
+}
 
 export function ServicesGrid({ content }: ServicesGridProps) {
   const services = content.services;
   const [activeId, setActiveId] = useState<string>(services[0]?.id || 'desayuno-buffet');
   const activeService = services.find((s) => s.id === activeId) || services[0];
+  const activeKey = resolveServiceKey(activeService);
   const activeMedia =
-    HOTEL_MEDIA.services[activeService?.id] || HOTEL_MEDIA.services['desayuno-buffet'];
+    HOTEL_MEDIA.services[activeKey] || HOTEL_MEDIA.services['desayuno-buffet'];
 
   return (
     <>
@@ -134,7 +146,7 @@ export function ServicesGrid({ content }: ServicesGridProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left Column (Sticky on Desktop, Top Preview on Mobile) */}
             <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <div className="relative aspect-[4/3] lg:aspect-[4/5] rounded-xl overflow-hidden bg-alabaster border border-hairline">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-alabaster border border-hairline shadow-sm">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeMedia.src}
@@ -162,7 +174,8 @@ export function ServicesGrid({ content }: ServicesGridProps) {
             <div className="lg:col-span-7 border-t border-stone-300/80">
               {services.map((service) => {
                 const isActive = service.id === activeId;
-                const Icon = SERVICE_ICONS[service.id] || Sparkles;
+                const resolvedKey = resolveServiceKey(service);
+                const Icon = SERVICE_ICONS[resolvedKey] || Sparkles;
 
                 return (
                   <div

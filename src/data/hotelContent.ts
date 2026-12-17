@@ -170,7 +170,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
         'Climatización split frío/calor individual',
         'Frigobar silencioso',
         'Baño privado con secador de pelo',
-        'Wi-Fi de fibra óptica dedicado',
+        'Wi-Fi gratuito en todo el hotel',
       ],
     },
     {
@@ -210,7 +210,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
         'Ventilador de techo y calefacción',
         'Escritorio de apoyo y amplios placares',
         'Baño privado completo',
-        'Wi-Fi de fibra óptica',
+        'Wi-Fi gratuito en todo el hotel',
       ],
     },
   ],
@@ -243,17 +243,8 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       badge: 'Seguridad',
     },
     {
-      id: 'wifi',
-      number: '04',
-      title: 'Wi-Fi Fibra Óptica',
-      subtitle: 'Cobertura simétrica sin cargo',
-      description:
-        'Conexión estable de alta velocidad en todas las habitaciones, salón desayunador y áreas comunes, apta para videollamadas o streaming.',
-      badge: 'Alta velocidad',
-    },
-    {
       id: 'recepcion',
-      number: '05',
+      number: '04',
       title: 'Recepción & Asistencia 24 hs',
       subtitle: 'Check-in 14:00 hs · Check-out 10:00 hs',
       description:
@@ -262,7 +253,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
     },
     {
       id: 'mucama',
-      number: '06',
+      number: '05',
       title: 'Servicio Diario de Mucama',
       subtitle: 'Ropa blanca de percal',
       description:
@@ -364,6 +355,9 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
           ? '2 TVs pantalla plana con cable (uno por ambiente)'
           : 'TV pantalla plana con cable';
       }
+      if (/fibra\s*[oó]ptica/i.test(item)) {
+        return 'Wi-Fi gratuito en todo el hotel';
+      }
       if (isSuite && /balc[oó]n privado/i.test(item) && !/calle\s*4/i.test(item)) {
         return 'Balcón privado con vista a la calle 4';
       }
@@ -416,10 +410,10 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
     hero: { ...DEFAULT_HOTEL_CONTENT.hero, ...(parsed.hero || {}) },
     essence: mergedEssence,
     rooms: migratedRooms,
-    services:
-      Array.isArray(parsed.services) && parsed.services.length
-        ? parsed.services
-        : DEFAULT_HOTEL_CONTENT.services,
+    services: (Array.isArray(parsed.services) && parsed.services.length
+      ? parsed.services
+      : DEFAULT_HOTEL_CONTENT.services
+    ).filter((s) => !/wi-?fi|fibra/i.test(`${s.id} ${s.title}`)),
     reviews:
       Array.isArray(parsed.reviews) && parsed.reviews.length
         ? parsed.reviews
