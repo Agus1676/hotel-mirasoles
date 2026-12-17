@@ -13,6 +13,11 @@ export interface RoomItem {
   featured: boolean;
   images: string[];
   amenities: string[];
+  variants?: {
+    label: string;
+    description?: string;
+    images: string[];
+  }[];
 }
 
 export interface ServiceItem {
@@ -225,6 +230,18 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       priceFrom: '$ 82.000',
       featured: true,
       images: [...HOTEL_MEDIA.rooms.tripleFamiliar],
+      variants: [
+        {
+          label: 'Opción 1',
+          images: [...HOTEL_MEDIA.rooms.tripleFamiliar],
+        },
+        {
+          label: 'Opción 2 (N° 2)',
+          description:
+            'Segunda alternativa de Habitación Triple Familiar con gran ventanal y luz natural, cama matrimonial + cama individual, escritorio de apoyo y placard integrado.',
+          images: [...HOTEL_MEDIA.rooms.tripleFamiliarOp2],
+        },
+      ],
       amenities: [
         '1 Cama matrimonial + 1 cama individual',
         'TV pantalla plana con cable',
@@ -387,7 +404,7 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
 
   const rawRooms =
     Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : DEFAULT_HOTEL_CONTENT.rooms;
-  const migratedRooms = rawRooms.map((room) => {
+  const migratedRooms: RoomItem[] = rawRooms.map((room): RoomItem => {
     const isSuite = room.id === 'departamento-familiar';
     const updatedAmenities = (room.amenities || []).map((item) => {
       if (/smart\s*tv|tv\s*lcd/i.test(item)) {
@@ -415,6 +432,10 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
       ...room,
       description: updatedDescription,
       amenities: updatedAmenities,
+      variants:
+        room.id === 'triple-familiar' && (!room.variants || !room.variants.length)
+          ? DEFAULT_HOTEL_CONTENT.rooms.find((r) => r.id === 'triple-familiar')?.variants
+          : room.variants,
     };
   });
 

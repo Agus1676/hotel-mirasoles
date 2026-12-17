@@ -23,12 +23,19 @@ function RoomEditorialRow({
   onOpenLightbox: (images: string[], startIndex: number) => void;
 }) {
   const [activeImg, setActiveImg] = useState(0);
-  const images = room.images?.length ? room.images : [];
+  const [activeVariant, setActiveVariant] = useState(0);
+  const currentVariant = room.variants?.length ? room.variants[activeVariant] : undefined;
+  const images = currentVariant?.images?.length
+    ? currentVariant.images
+    : room.images?.length
+      ? room.images
+      : [];
+  const displayedDescription = currentVariant?.description || room.description;
   const reversed = index % 2 === 1;
 
   const waUrl = buildWhatsAppUrl(
     whatsappNumber,
-    `Hola Hotel Los Mirasoles, quisiera consultar disponibilidad y tarifa para: ${room.name} (${room.capacityText}).`
+    `Hola Hotel Los Mirasoles, quisiera consultar disponibilidad y tarifa para: ${room.name}${currentVariant ? ` - ${currentVariant.label}` : ''} (${room.capacityText}).`
   );
 
   const nextImg = () => setActiveImg((prev) => (prev + 1) % images.length);
@@ -110,8 +117,31 @@ function RoomEditorialRow({
           </div>
 
           <p className="text-sm sm:text-[15px] text-stone-ink leading-relaxed">
-            {room.description}
+            {displayedDescription}
           </p>
+
+          {/* Optional Room Variant Switcher (e.g. Opción 1 / Opción 2) */}
+          {room.variants && room.variants.length > 1 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {room.variants.map((variant, idx) => (
+                <button
+                  key={variant.label}
+                  type="button"
+                  onClick={() => {
+                    setActiveVariant(idx);
+                    setActiveImg(0);
+                  }}
+                  className={`px-3.5 py-1.5 text-[10px] uppercase tracking-[0.18em] font-semibold border transition-colors cursor-pointer ${
+                    activeVariant === idx
+                      ? 'bg-obsidian text-alabaster border-obsidian'
+                      : 'bg-transparent text-stone-ink border-hairline hover:border-charcoal'
+                  }`}
+                >
+                  {variant.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Clean Hairline Amenities List */}
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 pt-4 border-t border-hairline text-xs text-charcoal">
