@@ -434,8 +434,15 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
           room.description
         : room.description;
 
+    const updatedImages =
+      room.id === 'doble-matrimonial' &&
+      room.images?.some((img) => img.includes('images.unsplash.com'))
+        ? [...HOTEL_MEDIA.rooms.dobleMatrimonial]
+        : room.images;
+
     return {
       ...room,
+      images: updatedImages,
       description: updatedDescription,
       amenities: updatedAmenities,
       variants:

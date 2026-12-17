@@ -46,9 +46,8 @@ export const HOTEL_MEDIA = {
   } as Record<string, { src: string; alt: string }>,
   rooms: {
     dobleMatrimonial: [
-      'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85',
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85',
-      'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=85',
+      '/media/matrimonial-1.jpg',
+      '/media/matrimonial-2.jpg',
     ],
     dobleTwin: [
       'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1400&q=85',
