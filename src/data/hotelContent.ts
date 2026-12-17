@@ -213,6 +213,28 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       ],
     },
     {
+      id: 'triple-familiar',
+      name: 'Habitación Triple Familiar',
+      category: 'Familias & Grupos · 3 Huéspedes',
+      capacity: 3,
+      capacityText: 'Hasta 3 personas',
+      bedConfig: '1 Matrimonial + 1 Individual',
+      area: '30 m²',
+      description:
+        'Amplia habitación con sector matrimonial y sector individual integrados, escritorio de apoyo, placares amplios, ventilador de techo y calefacción central para una estadía cómoda en familia.',
+      priceFrom: '$ 82.000',
+      featured: true,
+      images: [...HOTEL_MEDIA.rooms.tripleFamiliar],
+      amenities: [
+        '1 Cama matrimonial + 1 cama individual',
+        'TV pantalla plana con cable',
+        'Ventilador de techo y calefacción',
+        'Escritorio de apoyo y amplios placares',
+        'Baño privado completo',
+        'Wi-Fi de fibra óptica',
+      ],
+    },
+    {
       id: 'departamento-familiar',
       name: 'Suite Familiar (2 Ambientes)',
       category: 'Familias · 4 a 5 Huéspedes',
@@ -395,6 +417,15 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
       amenities: updatedAmenities,
     };
   });
+
+  if (!migratedRooms.some((r) => r.id === 'triple-familiar')) {
+    const tripleFamiliarDefault = DEFAULT_HOTEL_CONTENT.rooms.find(
+      (r) => r.id === 'triple-familiar'
+    );
+    if (tripleFamiliarDefault) {
+      migratedRooms.push(tripleFamiliarDefault);
+    }
+  }
 
   return {
     ...DEFAULT_HOTEL_CONTENT,

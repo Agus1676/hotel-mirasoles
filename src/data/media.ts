@@ -60,6 +60,12 @@ export const HOTEL_MEDIA = {
       'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1400&q=85',
       'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1400&q=85',
     ],
+    tripleFamiliar: [
+      '/media/triple-familiar-1.jpg',
+      '/media/triple-familiar-2.jpg',
+      '/media/triple-familiar-3.jpg',
+      '/media/triple-familiar-4.jpg',
+    ],
     departamentoFamiliar: [
       'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85',
       'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=85',
