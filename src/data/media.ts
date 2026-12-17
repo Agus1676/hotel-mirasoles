@@ -26,8 +26,8 @@ export const HOTEL_MEDIA = {
       alt: 'Salón de Desayuno Buffet Continental en Hotel Los Mirasoles',
     },
     ubicacion: {
-      src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
-      alt: 'Playas de Necochea a 250 metros de Hotel Los Mirasoles',
+      src: '/media/playa-necochea.jpg',
+      alt: 'Atardecer en las playas de Necochea a 250 metros de Hotel Los Mirasoles',
     },
     cocheras: {
       src: '/media/fachada-hotel.jpg',
