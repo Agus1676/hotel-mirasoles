@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUp, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { HotelContent, buildWhatsAppUrl } from '../data/hotelContent';
-import { Reveal } from './Reveal';
+import { Reveal, EDITORIAL_EASE } from './Reveal';
 
 interface LocationAndFooterProps {
   content: HotelContent;
@@ -9,6 +11,7 @@ interface LocationAndFooterProps {
 }
 
 export function LocationAndFooter({ content, showLocation = true }: LocationAndFooterProps) {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const waHref = buildWhatsAppUrl(
     content.contact.whatsappNumber,
     `Hola ${content.hotel.name}, quisiera consultar disponibilidad y tarifas en Necochea.`
@@ -78,25 +81,52 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
                   </p>
                 </Reveal>
 
-                {/* FAQs Compact Accordion */}
-                <Reveal delay={0.18} className="pt-4 space-y-2">
+                {/* FAQs Compact Single-Open Accordion */}
+                <Reveal delay={0.18} className="pt-4">
                   <span className="text-[10px] uppercase tracking-[0.22em] text-stone-ink font-semibold block mb-3">
                     Preguntas Frecuentes
                   </span>
-                  {content.faqs.map((faq) => (
-                    <details
-                      key={faq.q}
-                      className="border-b border-hairline py-3 group cursor-pointer"
-                    >
-                      <summary className="text-xs sm:text-sm font-medium text-charcoal flex items-center justify-between gap-4 list-none">
-                        <span>{faq.q}</span>
-                        <span className="text-bronze text-base leading-none group-open:rotate-45 transition-transform">
-                          +
-                        </span>
-                      </summary>
-                      <p className="text-xs text-stone-ink mt-2.5 leading-relaxed pr-6">{faq.a}</p>
-                    </details>
-                  ))}
+                  <div className="divide-y divide-hairline border-t border-b border-hairline">
+                    {content.faqs.map((faq, index) => {
+                      const isOpen = openFaqIndex === index;
+                      return (
+                        <div key={faq.q} className="py-3.5">
+                          <button
+                            type="button"
+                            onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                            aria-expanded={isOpen}
+                            className="w-full text-left text-xs sm:text-sm font-medium text-charcoal flex items-center justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-bronze/60 rounded-sm py-0.5"
+                          >
+                            <span className={isOpen ? 'text-bronze transition-colors' : 'transition-colors'}>
+                              {faq.q}
+                            </span>
+                            <span
+                              className={`text-bronze text-lg leading-none shrink-0 transition-transform duration-300 ${
+                                isOpen ? 'rotate-45' : ''
+                              }`}
+                            >
+                              +
+                            </span>
+                          </button>
+                          <AnimatePresence initial={false}>
+                            {isOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                                className="overflow-hidden"
+                              >
+                                <p className="text-xs text-stone-ink pt-2.5 leading-relaxed pr-6">
+                                  {faq.a}
+                                </p>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </Reveal>
               </div>
 
@@ -121,9 +151,9 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
       )}
 
       {/* Senior UX/UI 4-Column Hospitality Footer */}
-      <footer className="bg-obsidian text-alabaster pt-16 pb-10 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
+      <footer className="bg-obsidian text-alabaster pt-14 pb-8 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-10 pb-10 border-b border-white/10">
             {/* Col 1: Brand & Promise */}
             <div className="lg:col-span-4 space-y-4">
               <Link
@@ -147,7 +177,7 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
                   href={waHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-md bg-bronze hover:bg-bronze-dark text-white px-5 py-3 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors duration-300"
+                  className="group inline-flex items-center gap-2.5 rounded-md bg-bronze hover:bg-bronze-dark text-white px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] font-semibold transition-colors duration-300"
                 >
                   <span>Consultar disponibilidad</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -189,7 +219,7 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
               <h3 className="font-sans text-[10px] uppercase tracking-[0.22em] text-alabaster/45 font-semibold">
                 Estadía & Horarios
               </h3>
-              <div className="space-y-2.5 text-xs">
+              <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between py-1.5 border-b border-white/10">
                   <span className="text-alabaster/60">Check-in</span>
                   <span className="font-medium text-alabaster">{content.hotel.checkIn}</span>
@@ -217,7 +247,7 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
               <ul className="space-y-3 text-xs text-alabaster/80">
                 <li className="flex items-start gap-2.5">
                   <MapPin className="w-3.5 h-3.5 text-bronze mt-0.5 shrink-0" />
-                  <span>{content.hotel.address}</span>
+                  <span className="leading-relaxed">{content.hotel.address}</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-3.5 h-3.5 text-bronze shrink-0" />
@@ -248,11 +278,11 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
           </div>
 
           {/* Clean Bottom Bar */}
-          <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-alabaster/50">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-alabaster/50">
             <p>&copy; 2026 Hotel Mirasoles · Necochea, Buenos Aires, Argentina.</p>
             <div className="flex items-center gap-5">
               <span>Trato directo sin comisiones</span>
-              <Link to="/admin" className="text-[10px] opacity-35 hover:opacity-85 transition-opacity">
+              <Link to="/admin" className="text-[10px] opacity-40 hover:opacity-90 transition-opacity">
                 Admin
               </Link>
               <button

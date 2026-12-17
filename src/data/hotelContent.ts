@@ -161,7 +161,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       images: [...HOTEL_MEDIA.rooms.dobleMatrimonial],
       amenities: [
         'Sommier King Size de resortes pocket',
-        'TV LCD con televisión por cable',
+        'TV pantalla plana con cable',
         'Climatización split frío/calor individual',
         'Frigobar silencioso',
         'Baño privado con secador de pelo',
@@ -184,7 +184,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       amenities: [
         '2 Sommiers individuales de alta densidad',
         'Escritorio de trabajo y luz de lectura',
-        'TV LCD con televisión por cable',
+        'TV pantalla plana con cable',
         'Aire acondicionado frío/calor',
         'Wi-Fi libre de alta velocidad',
         'Servicio diario de mucama',
@@ -206,7 +206,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       amenities: [
         'Configuración versátil de camas sommier',
         'Frigobar y pava eléctrica',
-        'TV LCD con televisión por cable',
+        'TV pantalla plana con cable',
         'Climatización split frío/calor',
         'Baño privado amplio',
         'Caja de seguridad digital',
@@ -228,7 +228,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       amenities: [
         '2 Dormitorios comunicados independientes',
         'Balcón privado con vista a la calle',
-        '2 TVs LCD con cable (uno por ambiente)',
+        '2 TVs pantalla plana con cable (uno por ambiente)',
         'Climatización individual en ambos sectores',
         'Frigobar y microondas',
         'Baño completo con antebaño',
