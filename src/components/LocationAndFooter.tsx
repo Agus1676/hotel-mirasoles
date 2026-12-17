@@ -278,8 +278,22 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
           </div>
 
           {/* Clean Bottom Bar */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-alabaster/50">
-            <p>&copy; 2026 Hotel Los Mirasoles · Necochea, Buenos Aires, Argentina.</p>
+          <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-alabaster/50">
+            <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+              <p>&copy; 2026 Hotel Los Mirasoles · Necochea, Buenos Aires, Argentina.</p>
+              <span className="hidden sm:inline text-alabaster/25">·</span>
+              <p>
+                Desarrollado por{' '}
+                <a
+                  href="https://agustinpollan.vercel.app/#"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-alabaster/80 hover:text-bronze underline underline-offset-4 decoration-alabaster/25 hover:decoration-bronze transition-colors"
+                >
+                  Agustin Pollan
+                </a>
+              </p>
+            </div>
             <div className="flex items-center gap-5">
               <span>Trato directo sin comisiones</span>
               <Link to="/admin" className="text-[10px] opacity-40 hover:opacity-90 transition-opacity">
