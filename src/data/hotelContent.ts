@@ -241,6 +241,12 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
             'Segunda alternativa de Habitación Triple Familiar con gran ventanal y luz natural, cama matrimonial + cama individual, escritorio de apoyo y placard integrado.',
           images: [...HOTEL_MEDIA.rooms.tripleFamiliarOp2],
         },
+        {
+          label: 'Opción 3 (N° 3)',
+          description:
+            'Tercera alternativa de Habitación Triple Familiar con amplia circulación, cama matrimonial + cama individual en madera, cortinados luminosos, escritorio, TV pantalla plana y calefacción por radiador.',
+          images: [...HOTEL_MEDIA.rooms.tripleFamiliarOp3],
+        },
       ],
       amenities: [
         '1 Cama matrimonial + 1 cama individual',
@@ -433,7 +439,7 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
       description: updatedDescription,
       amenities: updatedAmenities,
       variants:
-        room.id === 'triple-familiar' && (!room.variants || !room.variants.length)
+        room.id === 'triple-familiar' && (!room.variants || room.variants.length < 3)
           ? DEFAULT_HOTEL_CONTENT.rooms.find((r) => r.id === 'triple-familiar')?.variants
           : room.variants,
     };

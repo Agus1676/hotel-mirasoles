@@ -70,6 +70,10 @@ export const HOTEL_MEDIA = {
       '/media/triple-familiar-op2-1.jpg',
       '/media/triple-familiar-op2-2.jpg',
     ],
+    tripleFamiliarOp3: [
+      '/media/triple-familiar-op3-1.jpg',
+      '/media/triple-familiar-op3-2.jpg',
+    ],
     departamentoFamiliar: [
       'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1400&q=85',
       'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1400&q=85',
