@@ -161,7 +161,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       area: '22 m²',
       description:
         'Espaciosa y bañada por luz natural de mañana. Pensada para descansar sin interrupciones, con ropa blanca de percal, climatización silenciosa y vista abierta.',
-      priceFrom: '$ 58.000',
+      priceFrom: '$ 100.000',
       featured: true,
       images: [...HOTEL_MEDIA.rooms.dobleMatrimonial],
       amenities: [
@@ -183,7 +183,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       area: '30 m²',
       description:
         'Amplia habitación con sector matrimonial y sector individual integrados, escritorio de apoyo, placares amplios, ventilador de techo y calefacción central para una estadía cómoda en familia.',
-      priceFrom: '$ 82.000',
+      priceFrom: '$ 130.000',
       featured: true,
       images: [...HOTEL_MEDIA.rooms.tripleFamiliar],
       variants: [
@@ -209,6 +209,28 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
         'TV pantalla plana con cable',
         'Ventilador de techo y calefacción',
         'Escritorio de apoyo y amplios placares',
+        'Baño privado completo',
+        'Wi-Fi gratuito en todo el hotel',
+      ],
+    },
+    {
+      id: 'cuadruple',
+      name: 'Habitación Cuádruple',
+      category: 'Familias · 4 Huéspedes',
+      capacity: 4,
+      capacityText: 'Hasta 4 personas',
+      bedConfig: '1 Matrimonial + 2 Individuales',
+      area: '34 m²',
+      description:
+        'Habitación amplia pensada para familias o grupos de cuatro huéspedes, con excelente iluminación, placares generosos, climatización y baño privado completo.',
+      priceFrom: '$ 165.000',
+      featured: true,
+      images: ['/media/triple-familiar-1.jpg'],
+      amenities: [
+        'Capacidad para 4 huéspedes',
+        'TV pantalla plana con cable',
+        'Climatización frío/calor',
+        'Amplios placares y escritorio',
         'Baño privado completo',
         'Wi-Fi gratuito en todo el hotel',
       ],
@@ -380,8 +402,18 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
         ? [...HOTEL_MEDIA.rooms.dobleMatrimonial]
         : room.images;
 
+    const updatedPrice =
+      room.id === 'doble-matrimonial' && room.priceFrom === '$ 58.000'
+        ? '$ 100.000'
+        : room.id === 'triple-familiar' && room.priceFrom === '$ 82.000'
+          ? '$ 130.000'
+          : room.id === 'cuadruple'
+            ? '$ 165.000'
+            : room.priceFrom;
+
     return {
       ...room,
+      priceFrom: updatedPrice,
       images: updatedImages,
       description: updatedDescription,
       amenities: updatedAmenities,
@@ -398,6 +430,13 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
     );
     if (tripleFamiliarDefault) {
       migratedRooms.push(tripleFamiliarDefault);
+    }
+  }
+
+  if (!migratedRooms.some((r) => r.id === 'cuadruple')) {
+    const cuadrupleDefault = DEFAULT_HOTEL_CONTENT.rooms.find((r) => r.id === 'cuadruple');
+    if (cuadrupleDefault) {
+      migratedRooms.push(cuadrupleDefault);
     }
   }
 
