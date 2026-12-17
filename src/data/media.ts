@@ -27,7 +27,7 @@ export const HOTEL_MEDIA = {
     },
     ubicacion: {
       src: '/media/playa-necochea.jpg',
-      alt: 'Atardecer en las playas de Necochea a 250 metros de Hotel Los Mirasoles',
+      alt: 'Atardecer en las playas de Necochea a 150 metros de Hotel Los Mirasoles',
     },
     cocheras: {
       src: '/media/fachada-hotel.jpg',

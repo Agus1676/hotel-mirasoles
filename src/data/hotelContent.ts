@@ -132,7 +132,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
     btnText: 'Consultar tarifa directa',
   },
   hero: {
-    badge: 'NECOCHEA · A 250 METROS DEL MAR',
+    badge: 'NECOCHEA · A 150 METROS DEL MAR',
     titlePrefix: 'Calidez, ',
     titleItalic: 'descanso',
     titleSuffix: ' y hospitalidad frente al mar',
@@ -250,7 +250,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       id: 'ubicacion',
       number: '02',
       title: 'Ubicación Costera Estratégica',
-      subtitle: 'Calle 83 Nº 342 · A 250m del mar',
+      subtitle: 'Calle 83 Nº 342 · A 150m del mar',
       description:
         'A dos cuadras y media de las playas principales, a pasos de la peatonal gastronómica y a 600 metros de los senderos del Parque Miguel Lillo.',
       badge: 'Centro & Playa',
@@ -350,6 +350,11 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
     mergedHotel.description = mergedHotel.description.replace(/Hotel Mirasoles/g, 'Hotel Los Mirasoles');
   }
 
+  const mergedHero = { ...DEFAULT_HOTEL_CONTENT.hero, ...(parsed.hero || {}) };
+  if (mergedHero.badge?.includes('250')) {
+    mergedHero.badge = mergedHero.badge.replace(/250/g, '150');
+  }
+
   const mergedEssence = { ...DEFAULT_HOTEL_CONTENT.essence, ...(parsed.essence || {}) };
   if (mergedEssence.body?.includes('Hotel Mirasoles')) {
     mergedEssence.body = mergedEssence.body.replace(/Hotel Mirasoles/g, 'Hotel Los Mirasoles');
@@ -446,7 +451,7 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
     hotel: mergedHotel,
     contact: { ...DEFAULT_HOTEL_CONTENT.contact, ...(parsed.contact || {}) },
     promo: { ...DEFAULT_HOTEL_CONTENT.promo, ...(parsed.promo || {}) },
-    hero: { ...DEFAULT_HOTEL_CONTENT.hero, ...(parsed.hero || {}) },
+    hero: mergedHero,
     essence: mergedEssence,
     rooms: migratedRooms,
     services: (Array.isArray(parsed.services) && parsed.services.length

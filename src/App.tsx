@@ -16,7 +16,7 @@ const ROUTE_SEO: Record<
   '/': {
     title: 'Hotel Los Mirasoles · Necochea | Hotel cerca de la playa con Desayuno',
     description:
-      'Hotel Los Mirasoles en Necochea, Buenos Aires. A 250 metros del mar y cerca del Parque Miguel Lillo. Desayuno Buffet continental incluido, cocheras y recepción 24 hs.',
+      'Hotel Los Mirasoles en Necochea, Buenos Aires. A 150 metros del mar y cerca del Parque Miguel Lillo. Desayuno Buffet continental incluido, cocheras y recepción 24 hs.',
     canonical: 'https://hotellosmirasoles.com.ar/',
     robots: 'index, follow, max-image-preview:large',
   },
@@ -30,7 +30,7 @@ const ROUTE_SEO: Record<
   '/servicios': {
     title: 'Servicios & Desayuno Buffet | Hotel Los Mirasoles Necochea',
     description:
-      'Desayuno buffet continental incluido con opciones sin TACC, cocheras propias, recepción 24 horas y ubicación estratégica a 250m de la playa en Necochea.',
+      'Desayuno buffet continental incluido con opciones sin TACC, cocheras propias, recepción 24 horas y ubicación estratégica a 150m de la playa en Necochea.',
     canonical: 'https://hotellosmirasoles.com.ar/servicios',
     robots: 'index, follow, max-image-preview:large',
   },

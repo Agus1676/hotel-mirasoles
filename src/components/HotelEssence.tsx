@@ -60,7 +60,7 @@ export function HotelEssence({ content }: HotelEssenceProps) {
                   </span>
                 </div>
                 <div>
-                  <span className="font-sans font-semibold text-xl sm:text-2xl text-charcoal block">250 m</span>
+                  <span className="font-sans font-semibold text-xl sm:text-2xl text-charcoal block">150 m</span>
                   <span className="text-[10px] uppercase tracking-[0.18em] text-stone-ink mt-1 block">
                     A la playa
                   </span>

@@ -39,7 +39,7 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
                   <div className="border-t border-hairline pt-4 space-y-2.5 text-xs">
                     <div className="flex justify-between py-1 border-b border-hairline/70">
                       <span className="text-stone-ink">Playas céntricas</span>
-                      <span className="font-semibold text-charcoal">250 metros</span>
+                      <span className="font-semibold text-charcoal">150 metros</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-hairline/70">
                       <span className="text-stone-ink">Peatonal Calle 83</span>
@@ -170,7 +170,7 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
                 </span>
               </Link>
               <p className="text-xs text-alabaster/70 leading-relaxed max-w-sm">
-                Hospitalidad costera a 250 metros del mar y del Parque Miguel Lillo. Desayuno buffet continental artesanal incluido y atención directa todo el año.
+                Hospitalidad costera a 150 metros del mar y del Parque Miguel Lillo. Desayuno buffet continental artesanal incluido y atención directa todo el año.
               </p>
               <div className="pt-1">
                 <a

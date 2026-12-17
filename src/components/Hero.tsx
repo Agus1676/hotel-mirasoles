@@ -105,7 +105,7 @@ export function Hero({ content }: HeroProps) {
             <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-stone-ink border-t border-hairline">
               <span className="pt-3">Desayuno Buffet Incluido</span>
               <span className="pt-3 text-bronze">·</span>
-              <span className="pt-3">A 250m del Mar</span>
+              <span className="pt-3">A 150m del Mar</span>
               <span className="pt-3 text-bronze">·</span>
               <span className="pt-3">Cocheras Propias</span>
             </div>
