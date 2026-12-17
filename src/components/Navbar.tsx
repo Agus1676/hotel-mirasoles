@@ -40,7 +40,7 @@ export function Navbar({ content }: NavbarProps) {
     };
   }, [drawerOpen]);
 
-  const useLightText = isHome && !scrolled;
+  const useLightText = false;
 
   const waHref = buildWhatsAppUrl(
     content.contact.whatsappNumber,

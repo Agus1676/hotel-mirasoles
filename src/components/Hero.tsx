@@ -64,11 +64,15 @@ export function Hero({ content }: HeroProps) {
   };
 
   return (
-    <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-obsidian text-alabaster">
-      {/* Subtle Ambient Warm Glow */}
+    <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-alabaster text-charcoal">
+      {/* Architectural Warm Sand Split Backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(154,123,86,0.14),transparent_55%)]"
+        className="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[46%] bg-sand border-l border-hairline"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-bronze/[0.06] blur-3xl"
       />
 
       {/* Top Spacer for Fixed Navbar */}
@@ -88,15 +92,23 @@ export function Hero({ content }: HeroProps) {
               {content.hero.badge}
             </p>
 
-            <h1 className="font-serif font-normal text-4xl sm:text-5xl xl:text-[4.1rem] leading-[1.06] text-alabaster">
+            <h1 className="font-serif font-normal text-4xl sm:text-5xl xl:text-[4.1rem] leading-[1.06] text-charcoal">
               {content.hero.titlePrefix}
-              <em className="italic font-normal text-[#DFC49F]">{content.hero.titleItalic}</em>
+              <em className="italic font-normal text-bronze">{content.hero.titleItalic}</em>
               {content.hero.titleSuffix}
             </h1>
 
-            <p className="text-alabaster/75 text-sm sm:text-base max-w-xl leading-relaxed font-normal">
+            <p className="text-stone-ink text-sm sm:text-base max-w-xl leading-relaxed font-normal">
               {content.hero.subtitle}
             </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] uppercase tracking-[0.18em] text-stone-ink border-t border-hairline">
+              <span className="pt-3">Desayuno Buffet Incluido</span>
+              <span className="pt-3 text-bronze">·</span>
+              <span className="pt-3">A 250m del Mar</span>
+              <span className="pt-3 text-bronze">·</span>
+              <span className="pt-3">Cocheras Propias</span>
+            </div>
           </motion.div>
 
           {/* Right: Framed Dual-Photo Showcase (keeps photos crisp at natural resolution) */}
@@ -104,15 +116,14 @@ export function Hero({ content }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.12, ease: EDITORIAL_EASE }}
-            className="lg:col-span-6 relative pb-4 sm:pb-6"
+            className="lg:col-span-6 relative pb-5 sm:pb-6"
           >
-            <div className="relative aspect-[16/11] w-full rounded-xl overflow-hidden border border-white/10 shadow-2xl bg-charcoal">
+            <div className="relative aspect-[16/11] w-full rounded-xl overflow-hidden border border-charcoal/10 shadow-[0_24px_60px_-20px_rgba(28,27,25,0.28)] bg-sand">
               <img
                 src={mainSrc}
                 alt={showFacadeMain ? 'Fachada exterior de Hotel Los Mirasoles en Necochea' : HOTEL_MEDIA.hero.alt}
                 className="w-full h-full object-cover object-center transition-opacity duration-500"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/35 via-transparent to-transparent" />
             </div>
 
             {/* Interactive Secondary Photo Inset (swap between interior & facade) */}
@@ -120,14 +131,14 @@ export function Hero({ content }: HeroProps) {
               type="button"
               onClick={() => setShowFacadeMain((prev) => !prev)}
               aria-label={showFacadeMain ? 'Ver foto principal del hotel' : 'Ver fachada del hotel'}
-              className="group absolute bottom-0 left-3 sm:-left-5 w-36 sm:w-48 aspect-[16/10] rounded-lg overflow-hidden border-2 border-obsidian shadow-2xl bg-charcoal cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+              className="group absolute bottom-0 left-3 sm:-left-6 w-36 sm:w-48 aspect-[16/10] rounded-lg overflow-hidden border-[3px] border-alabaster shadow-[0_16px_35px_-10px_rgba(28,27,25,0.35)] bg-sand cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
             >
               <img
                 src={secondarySrc}
                 alt={showFacadeMain ? HOTEL_MEDIA.hero.alt : 'Fachada exterior de Hotel Los Mirasoles'}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <span className="absolute inset-x-0 bottom-0 bg-obsidian/80 backdrop-blur-xs text-[9px] uppercase tracking-[0.18em] text-alabaster/90 py-1 px-2 text-center">
+              <span className="absolute inset-x-0 bottom-0 bg-obsidian/80 backdrop-blur-xs text-[9px] uppercase tracking-[0.18em] text-alabaster/95 py-1 px-2 text-center">
                 {showFacadeMain ? 'Ver interior' : 'Ver fachada'}
               </span>
             </button>
@@ -144,7 +155,7 @@ export function Hero({ content }: HeroProps) {
       >
         <form
           onSubmit={handleQuickConsult}
-          className="bg-alabaster/95 backdrop-blur-md text-charcoal border border-hairline p-4 sm:p-5 lg:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
+          className="bg-white/95 backdrop-blur-md text-charcoal border border-hairline shadow-[0_18px_45px_-20px_rgba(28,27,25,0.16)] p-4 sm:p-5 lg:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end"
         >
           <div className="lg:col-span-3">
             <label
