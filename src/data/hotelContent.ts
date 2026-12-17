@@ -213,28 +213,6 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
         'Wi-Fi de fibra óptica',
       ],
     },
-    {
-      id: 'departamento-familiar',
-      name: 'Suite Familiar (2 Ambientes)',
-      category: 'Familias · 4 a 5 Huéspedes',
-      capacity: 5,
-      capacityText: 'Hasta 4 o 5 personas',
-      bedConfig: 'Dormitorio Matrimonial + Dormitorio Triple',
-      area: '40 m²',
-      description:
-        'Amplia suite de dos ambientes comunicados con balcón privado y luminosa vista al frente sobre la calle 4. Brinda privacidad para los adultos y total comodidad para toda la familia en Necochea.',
-      priceFrom: '$ 98.000',
-      featured: true,
-      images: [...HOTEL_MEDIA.rooms.departamentoFamiliar],
-      amenities: [
-        '2 Dormitorios comunicados independientes',
-        'Balcón privado con vista a la calle 4',
-        '2 TVs pantalla plana con cable (uno por ambiente)',
-        'Climatización individual en ambos sectores',
-        'Frigobar y microondas',
-        'Baño completo con antebaño',
-      ],
-    },
   ],
   services: [
     {
@@ -363,11 +341,20 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
   if (mergedEssence.body?.includes('Hotel Mirasoles')) {
     mergedEssence.body = mergedEssence.body.replace(/Hotel Mirasoles/g, 'Hotel Los Mirasoles');
   }
+  if (!mergedEssence.primaryImage || mergedEssence.primaryImage.includes('images.unsplash.com')) {
+    mergedEssence.primaryImage = HOTEL_MEDIA.essence.primary;
+  }
+  if (!mergedEssence.detailImage || mergedEssence.detailImage.includes('images.unsplash.com')) {
+    mergedEssence.detailImage = HOTEL_MEDIA.essence.detail;
+  }
 
   const rawRooms =
     Array.isArray(parsed.rooms) && parsed.rooms.length ? parsed.rooms : DEFAULT_HOTEL_CONTENT.rooms;
   const filteredRawRooms = rawRooms.filter(
-    (room) => room.id !== 'doble-twin' && room.id !== 'triple-superior'
+    (room) =>
+      room.id !== 'doble-twin' &&
+      room.id !== 'triple-superior' &&
+      room.id !== 'departamento-familiar'
   );
   const migratedRooms: RoomItem[] = filteredRawRooms.map((room): RoomItem => {
     const isSuite = room.id === 'departamento-familiar';

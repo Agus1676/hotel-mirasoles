@@ -90,12 +90,21 @@ export function ServicesGrid({ content }: ServicesGridProps) {
 
             <div className="lg:col-span-6">
               <Reveal delay={0.1}>
-                <div className="aspect-[4/3] rounded-xl overflow-hidden bg-charcoal">
-                  <img
-                    src={HOTEL_MEDIA.breakfast.main}
-                    alt={HOTEL_MEDIA.breakfast.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-105"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="aspect-[4/3] rounded-xl overflow-hidden bg-charcoal">
+                    <img
+                      src={HOTEL_MEDIA.breakfast.main}
+                      alt={HOTEL_MEDIA.breakfast.alt}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+                    />
+                  </div>
+                  <div className="aspect-[4/3] rounded-xl overflow-hidden bg-charcoal">
+                    <img
+                      src={HOTEL_MEDIA.breakfast.secondary}
+                      alt={HOTEL_MEDIA.breakfast.secondaryAlt}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-105"
+                    />
+                  </div>
                 </div>
               </Reveal>
             </div>

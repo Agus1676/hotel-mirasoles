@@ -9,19 +9,21 @@ export const HOTEL_MEDIA = {
     alt: 'Habitación luminosa con luz natural de mañana en Hotel Los Mirasoles, Necochea',
   },
   essence: {
-    primary: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
-    primaryAlt: 'Interior cálido y luminoso de Hotel Los Mirasoles en Necochea',
-    detail: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=85',
-    detailAlt: 'Detalle de ropa blanca de algodón y confort en habitaciones',
+    primary: '/media/salon-mirasoles.jpg',
+    primaryAlt: 'Salón comedor y recepción de Hotel Los Mirasoles en Necochea',
+    detail: '/media/fachada-hotel.jpg',
+    detailAlt: 'Fachada exterior de Hotel Los Mirasoles en Necochea',
   },
   breakfast: {
-    main: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1400&q=85',
-    alt: 'Desayuno buffet continental artesanal con cafetería y pastelería en Hotel Los Mirasoles',
+    main: '/media/desayuno-1.jpg',
+    secondary: '/media/desayuno-2.jpg',
+    alt: 'Salón de Desayuno Buffet Continental en Hotel Los Mirasoles',
+    secondaryAlt: 'Espacio de mesas y cafetería del Desayuno Buffet en Hotel Los Mirasoles',
   },
   services: {
     'desayuno-buffet': {
-      src: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=1200&q=85',
-      alt: 'Desayuno Buffet Continental artesanal con cafetería y medialunas',
+      src: '/media/desayuno-1.jpg',
+      alt: 'Salón de Desayuno Buffet Continental en Hotel Los Mirasoles',
     },
     ubicacion: {
       src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85',
