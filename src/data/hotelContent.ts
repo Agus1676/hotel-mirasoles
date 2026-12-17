@@ -98,10 +98,10 @@ export const STORAGE_KEY = 'mirasoles_hotel_content_v4';
 export const DEFAULT_HOTEL_CONTENT: HotelContent = {
   version: '4.0',
   hotel: {
-    name: 'Hotel Mirasoles',
+    name: 'Hotel Los Mirasoles',
     tagline: 'Hospitalidad costera, luz natural y descanso en Necochea',
     description:
-      'A pasos del mar y del Parque Miguel Lillo, Hotel Mirasoles combina la calidez de una atención familiar con habitaciones luminosas, sommiers de alta densidad y desayuno buffet artesanal incluido.',
+      'A pasos del mar y del Parque Miguel Lillo, Hotel Los Mirasoles combina la calidez de una atención familiar con habitaciones luminosas, sommiers de alta densidad y desayuno buffet artesanal incluido.',
     city: 'Necochea',
     province: 'Buenos Aires',
     country: 'Argentina',
@@ -139,7 +139,7 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
     eyebrow: 'La Esencia',
     titlePrefix: 'Un refugio sereno pensado para ',
     titleItalic: 'desconectar',
-    body: 'En Hotel Mirasoles creemos que un buen viaje empieza con una habitación silenciosa, sábanas frescas de algodón y una mañana sin apuros frente a un buen café.',
+    body: 'En Hotel Los Mirasoles creemos que un buen viaje empieza con una habitación silenciosa, sábanas frescas de algodón y una mañana sin apuros frente a un buen café.',
     secondaryBody:
       'Ubicados sobre Calle 83, combinamos la cercanía real al mar y al centro comercial con la calidez de una atención directa las 24 horas.',
     primaryImage: HOTEL_MEDIA.essence.primary,

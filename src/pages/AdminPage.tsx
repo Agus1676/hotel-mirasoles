@@ -277,7 +277,7 @@ export function AdminPage({ content, onUpdate }: AdminPageProps) {
             <span className="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold block">
               Panel de Control CMS
             </span>
-            <h1 className="font-serif text-4xl text-charcoal">Hotel Mirasoles</h1>
+            <h1 className="font-serif text-4xl text-charcoal">Hotel Los Mirasoles</h1>
             <p className="text-xs text-stone-ink leading-relaxed">
               Administrá textos, tarifas, galerías de fotos, servicios y reseñas en tiempo real.
             </p>

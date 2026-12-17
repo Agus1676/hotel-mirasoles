@@ -28,7 +28,7 @@ function RoomEditorialRow({
 
   const waUrl = buildWhatsAppUrl(
     whatsappNumber,
-    `Hola Hotel Mirasoles, quisiera consultar disponibilidad y tarifa para: ${room.name} (${room.capacityText}).`
+    `Hola Hotel Los Mirasoles, quisiera consultar disponibilidad y tarifa para: ${room.name} (${room.capacityText}).`
   );
 
   const nextImg = () => setActiveImg((prev) => (prev + 1) % images.length);

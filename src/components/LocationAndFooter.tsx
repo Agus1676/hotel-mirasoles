@@ -140,7 +140,7 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
                       allowFullScreen
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
-                      title="Ubicación Hotel Mirasoles Necochea"
+                      title="Ubicación Hotel Los Mirasoles Necochea"
                     />
                   </div>
                 </Reveal>
@@ -279,7 +279,7 @@ export function LocationAndFooter({ content, showLocation = true }: LocationAndF
 
           {/* Clean Bottom Bar */}
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-alabaster/50">
-            <p>&copy; 2026 Hotel Mirasoles · Necochea, Buenos Aires, Argentina.</p>
+            <p>&copy; 2026 Hotel Los Mirasoles · Necochea, Buenos Aires, Argentina.</p>
             <div className="flex items-center gap-5">
               <span>Trato directo sin comisiones</span>
               <Link to="/admin" className="text-[10px] opacity-40 hover:opacity-90 transition-opacity">
