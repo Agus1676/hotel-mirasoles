@@ -67,24 +67,24 @@ function RoomEditorialRow({
                   <ChevronRight className="w-4 h-4 stroke-[1.5]" />
                 </button>
                 <div className="absolute bottom-4 right-4 bg-obsidian/75 backdrop-blur-sm text-alabaster text-[10px] uppercase tracking-[0.2em] px-3 py-1.5">
-                  0{activeImg + 1} / 0{images.length}
+                  {String(activeImg + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
                 </div>
               </>
             )}
           </div>
 
-          {/* Minimalist Thumbnail Strip */}
+          {/* Compact Single-Row Thumbnail Strip */}
           {images.length > 1 && (
-            <div className="grid grid-cols-3 gap-3 mt-3">
+            <div className="flex items-center gap-2.5 mt-3 overflow-x-auto pb-1">
               {images.map((img, i) => (
                 <button
                   key={img + i}
                   type="button"
                   onClick={() => setActiveImg(i)}
-                  className={`relative aspect-[16/10] rounded-md overflow-hidden border transition-all cursor-pointer ${
+                  className={`relative w-20 sm:w-24 shrink-0 aspect-[16/10] rounded-md overflow-hidden border transition-all cursor-pointer ${
                     activeImg === i
-                      ? 'border-bronze opacity-100'
-                      : 'border-transparent opacity-60 hover:opacity-90'
+                      ? 'border-bronze opacity-100 ring-1 ring-bronze/40'
+                      : 'border-transparent opacity-60 hover:opacity-95'
                   }`}
                 >
                   <img src={img} alt={`${room.name} miniatura ${i + 1}`} className="w-full h-full object-cover" />
@@ -301,7 +301,7 @@ export function RoomsShowcase({ content, showFilter = false, standalone = false 
               </button>
 
               <div className="absolute -bottom-8 text-[11px] uppercase tracking-[0.22em] text-alabaster/70">
-                0{lightbox.index + 1} / 0{lightbox.images.length}
+                {String(lightbox.index + 1).padStart(2, '0')} / {String(lightbox.images.length).padStart(2, '0')}
               </div>
             </div>
           </motion.div>
