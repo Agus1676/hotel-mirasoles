@@ -221,13 +221,13 @@ export const DEFAULT_HOTEL_CONTENT: HotelContent = {
       bedConfig: 'Dormitorio Matrimonial + Dormitorio Triple',
       area: '40 m²',
       description:
-        'Amplia suite de dos ambientes comunicados con balcón privado y luminosa vista al frente sobre la calle. Brinda privacidad para los adultos y total comodidad para toda la familia en Necochea.',
+        'Amplia suite de dos ambientes comunicados con balcón privado y luminosa vista al frente sobre la calle 4. Brinda privacidad para los adultos y total comodidad para toda la familia en Necochea.',
       priceFrom: '$ 98.000',
       featured: true,
       images: [...HOTEL_MEDIA.rooms.departamentoFamiliar],
       amenities: [
         '2 Dormitorios comunicados independientes',
-        'Balcón privado con vista a la calle',
+        'Balcón privado con vista a la calle 4',
         '2 TVs pantalla plana con cable (uno por ambiente)',
         'Climatización individual en ambos sectores',
         'Frigobar y microondas',
