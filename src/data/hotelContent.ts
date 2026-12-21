@@ -354,6 +354,9 @@ export function mergeWithDefaults(parsed: Partial<HotelContent>): HotelContent {
   if (mergedHero.badge?.includes('250')) {
     mergedHero.badge = mergedHero.badge.replace(/250/g, '150');
   }
+  if (!mergedHero.imageUrl || mergedHero.imageUrl.includes('images.unsplash.com')) {
+    mergedHero.imageUrl = HOTEL_MEDIA.hero.main;
+  }
 
   const mergedEssence = { ...DEFAULT_HOTEL_CONTENT.essence, ...(parsed.essence || {}) };
   if (mergedEssence.body?.includes('Hotel Mirasoles')) {

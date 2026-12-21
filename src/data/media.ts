@@ -5,8 +5,8 @@
  */
 export const HOTEL_MEDIA = {
   hero: {
-    main: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=85',
-    alt: 'Habitación luminosa con luz natural de mañana en Hotel Los Mirasoles, Necochea',
+    main: '/media/fachada-hotel.jpg',
+    alt: 'Fachada exterior de Hotel Los Mirasoles en Necochea',
   },
   essence: {
     primary: '/media/salon-mirasoles.jpg',

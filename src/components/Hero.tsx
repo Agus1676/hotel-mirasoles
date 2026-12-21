@@ -26,12 +26,12 @@ export function Hero({ content }: HeroProps) {
   const [checkIn, setCheckIn] = useState(defaults.inStr);
   const [checkOut, setCheckOut] = useState(defaults.outStr);
   const [guests, setGuests] = useState('2');
-  const [showFacadeMain, setShowFacadeMain] = useState(false);
+  const [showInteriorMain, setShowInteriorMain] = useState(false);
 
   const primaryPhoto = content.hero.imageUrl || HOTEL_MEDIA.hero.main;
-  const facadePhoto = '/media/fachada-hotel.jpg';
-  const mainSrc = showFacadeMain ? facadePhoto : primaryPhoto;
-  const secondarySrc = showFacadeMain ? primaryPhoto : facadePhoto;
+  const interiorPhoto = '/media/salon-mirasoles.jpg';
+  const mainSrc = showInteriorMain ? interiorPhoto : primaryPhoto;
+  const secondarySrc = showInteriorMain ? primaryPhoto : interiorPhoto;
 
   const handleQuickConsult = (e: FormEvent) => {
     e.preventDefault();
@@ -121,25 +121,25 @@ export function Hero({ content }: HeroProps) {
             <div className="relative aspect-[16/11] w-full rounded-xl overflow-hidden border border-charcoal/10 shadow-[0_24px_60px_-20px_rgba(28,27,25,0.28)] bg-sand">
               <img
                 src={mainSrc}
-                alt={showFacadeMain ? 'Fachada exterior de Hotel Los Mirasoles en Necochea' : HOTEL_MEDIA.hero.alt}
+                alt={showInteriorMain ? 'Salón y cartel oficial de Hotel Los Mirasoles en Necochea' : HOTEL_MEDIA.hero.alt}
                 className="w-full h-full object-cover object-center transition-opacity duration-500"
               />
             </div>
 
-            {/* Interactive Secondary Photo Inset (swap between interior & facade) */}
+            {/* Interactive Secondary Photo Inset (swap between facade & lounge) */}
             <button
               type="button"
-              onClick={() => setShowFacadeMain((prev) => !prev)}
-              aria-label={showFacadeMain ? 'Ver foto principal del hotel' : 'Ver fachada del hotel'}
+              onClick={() => setShowInteriorMain((prev) => !prev)}
+              aria-label={showInteriorMain ? 'Ver fachada del hotel' : 'Ver salón del hotel'}
               className="group absolute bottom-0 left-3 sm:-left-6 w-36 sm:w-48 aspect-[16/10] rounded-lg overflow-hidden border-[3px] border-alabaster shadow-[0_16px_35px_-10px_rgba(28,27,25,0.35)] bg-sand cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
             >
               <img
                 src={secondarySrc}
-                alt={showFacadeMain ? HOTEL_MEDIA.hero.alt : 'Fachada exterior de Hotel Los Mirasoles'}
+                alt={showInteriorMain ? HOTEL_MEDIA.hero.alt : 'Salón y cartel oficial de Hotel Los Mirasoles'}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <span className="absolute inset-x-0 bottom-0 bg-obsidian/80 backdrop-blur-xs text-[9px] uppercase tracking-[0.18em] text-alabaster/95 py-1 px-2 text-center">
-                {showFacadeMain ? 'Ver interior' : 'Ver fachada'}
+                {showInteriorMain ? 'Ver fachada' : 'Ver salón'}
               </span>
             </button>
           </motion.div>
